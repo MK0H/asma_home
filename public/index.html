@@ -1,0 +1,3908 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>مصروفي ومنيو البيت</title>
+  <style>
+    :root {
+      --bg-cream: #FFF8F1;
+      --bg-peach: #FFEDE0;
+      --card: #FFFFFF;
+      --ink: #1E293B;
+      --muted: #64748B;
+      --coral: #F43F5E;
+      --coral-dark: #E11D48;
+      --coral-soft: #FFF1F2;
+      --orange: #F97316;
+      --emerald: #059669;
+      --emerald-dark: #16A34A;
+      --emerald-soft: #ECFDF5;
+      --red-spent: #DC2626;
+      --purple: #7C3AED;
+      --purple-soft: #F5F3FF;
+      --amber: #F59E0B;
+      --amber-dark: #D97706;
+      --amber-soft: #FFFBEB;
+      --teal: #0D9488;
+      --teal-soft: #F0FDFA;
+      --sky: #0284C7;
+      --sky-soft: #F0F9FF;
+      --border: #F1E4D8;
+      --shadow: 0 4px 14px rgba(30, 41, 59, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg-cream);
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' opacity='0.14'%3E%3Cpath d='M22 34h26l-3.5 16h-19L22 34z' stroke='%23F43F5E'/%3E%3Cpath d='M28 34l4-8m10 8l-4-8' stroke='%23F43F5E'/%3E%3Ccircle cx='122' cy='34' r='10' stroke='%23F59E0B'/%3E%3Cpath d='M122 29v10m-3.5-7h7m-7 4h7' stroke='%23F59E0B'/%3E%3Crect x='24' y='112' width='24' height='15' rx='4' stroke='%230D9488'/%3E%3Cpath d='M20 116h4m24 0h4M22 108h28M33 104h6' stroke='%230D9488'/%3E%3Ccircle cx='122' cy='118' r='9' stroke='%237C3AED'/%3E%3Cpath d='M122 109c-2-3-5-3-7-1m7 1c2-3 5-3 7-1' stroke='%23059669'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(160deg, var(--bg-cream) 0%, var(--bg-peach) 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: rgba(255, 255, 255, 0.76);
+      border-left: 1px solid rgba(255, 255, 255, 0.92);
+      border-right: 1px solid rgba(255, 255, 255, 0.92);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 30px rgba(30, 41, 59, 0.06);
+    }
+
+    /* Sticky Top Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, #E11D48 0%, #EA580C 55%, #F59E0B 100%);
+      color: #FFFFFF;
+      padding: 10px 12px 12px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 6px 18px rgba(225, 29, 72, 0.24);
+    }
+
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+
+    .app-title {
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .month-tag {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .hdr-btns {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .hdr-btn {
+      border: none;
+      border-radius: 11px;
+      padding: 7px 9px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .hdr-btn:active {
+      transform: scale(0.95);
+    }
+
+    .hdr-btn-glass {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .hdr-btn-white {
+      background: #FFFFFF;
+      color: var(--coral-dark);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Live 3-Column Financial Bar */
+    .finance-panel {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 8px;
+      color: var(--ink);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    .fin-box {
+      border-radius: 12px;
+      padding: 6px 5px;
+      text-align: center;
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .fin-lbl {
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .fin-val {
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .fin-budget {
+      background: var(--purple-soft);
+      border-color: #DDD6FE;
+      color: var(--purple);
+    }
+
+    .fin-budget input {
+      width: 100%;
+      border: 1px solid #C4B5FD;
+      background: #FFFFFF;
+      border-radius: 8px;
+      padding: 2px 4px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 900;
+      color: var(--ink);
+      text-align: center;
+      outline: none;
+    }
+
+    .fin-spent {
+      background: var(--amber-soft);
+      border-color: #FDE68A;
+      color: #92400E;
+    }
+
+    .fin-rem-ok {
+      background: var(--emerald-soft);
+      border-color: #A7F3D0;
+      color: #065F46;
+    }
+
+    .fin-rem-over {
+      background: #FFE4E6;
+      border-color: #FDA4AF;
+      color: #9F1239;
+    }
+
+    /* Main Content Area (160px bottom padding so Friday dinner & bottom inputs never hide behind bar/keyboard) */
+    .main-area {
+      flex: 1;
+      padding: 12px 12px 160px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    /* Fixed Bottom 4-Tab Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.98);
+      border-top: 1px solid #FDE8E8;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      padding: 7px 6px calc(7px + env(safe-area-inset-bottom, 0px));
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      box-shadow: 0 -5px 20px rgba(30, 41, 59, 0.08);
+    }
+
+    .tab-btn {
+      position: relative;
+      border: none;
+      background: transparent;
+      border-radius: 14px;
+      padding: 7px 2px;
+      font-family: inherit;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #FFF1F2 0%, #FFFBEB 100%);
+      color: var(--coral-dark);
+      box-shadow: inset 0 0 0 1.5px rgba(225, 29, 72, 0.28);
+    }
+
+    .tab-ico {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .tab-txt {
+      font-size: 10.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .tab-badge {
+      position: absolute;
+      top: 3px;
+      left: 10px;
+      background: var(--coral-dark);
+      color: #FFFFFF;
+      font-size: 9.5px;
+      font-weight: 900;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Reusable UI Elements */
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .h-scroll {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 3px;
+      scrollbar-width: none;
+    }
+
+    .h-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex-shrink: 0;
+      border: 1px solid #E2E8F0;
+      background: #FFFFFF;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .chip.active-coral {
+      background: linear-gradient(135deg, var(--coral-dark) 0%, #EA580C 100%);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+
+    .chip.active-sky {
+      background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 100%);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+
+    .chip.active-ink {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .chip.active-emerald {
+      background: var(--emerald);
+      color: #FFFFFF;
+      border-color: var(--emerald);
+    }
+
+    .chip.active-amber {
+      background: var(--amber-dark);
+      color: #FFFFFF;
+      border-color: var(--amber-dark);
+    }
+
+    .chip.active-purple {
+      background: var(--purple);
+      color: #FFFFFF;
+      border-color: var(--purple);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .btn-sm {
+      padding: 6px 9px;
+      font-size: 11px;
+      border-radius: 10px;
+    }
+
+    .btn-coral {
+      background: linear-gradient(135deg, var(--coral-dark) 0%, #F43F5E 100%);
+      color: #FFFFFF;
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, var(--emerald) 0%, var(--teal) 100%);
+      color: #FFFFFF;
+    }
+
+    .btn-amber {
+      background: linear-gradient(135deg, #EA580C 0%, #F59E0B 100%);
+      color: #FFFFFF;
+    }
+
+    .btn-purple {
+      background: linear-gradient(135deg, var(--purple) 0%, #6366F1 100%);
+      color: #FFFFFF;
+    }
+
+    .btn-soft-coral {
+      background: var(--coral-soft);
+      color: var(--coral-dark);
+      border: 1px solid #FECDD3;
+    }
+
+    .btn-soft-emerald {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid #A7F3D0;
+    }
+
+    .btn-soft-amber {
+      background: var(--amber-soft);
+      color: var(--amber-dark);
+      border: 1px solid #FDE68A;
+    }
+
+    .btn-neutral {
+      background: #F1F5F9;
+      color: #334155;
+    }
+
+    .icon-btn {
+      width: 30px;
+      height: 30px;
+      border: none;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-lbl {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+    }
+
+    .input-el {
+      width: 100%;
+      border: 1.5px solid #E2E8F0;
+      background: #F8FAFC;
+      border-radius: 11px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .input-el:focus {
+      border-color: var(--coral-dark);
+      background: #FFFFFF;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .shop-card-btn {
+      position: relative;
+      border: 1.5px solid #E2E8F0;
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 8px 4px;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .shop-card-btn.active {
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(30, 41, 59, 0.14);
+    }
+
+    .shop-badge {
+      position: absolute;
+      top: -5px;
+      left: -3px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 2px;
+    }
+
+    .step-btn {
+      min-width: 28px;
+      height: 28px;
+      padding: 0 6px;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .step-val {
+      min-width: 42px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .chk-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 2px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chk-box.done {
+      background: var(--emerald);
+      border-color: var(--emerald);
+    }
+
+    .row-done {
+      opacity: 0.78;
+      background: #F0FDF4;
+    }
+
+    .row-done .item-name {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .section-banner-pending {
+      background: linear-gradient(135deg, #FFF1F2 0%, #FFFBEB 100%);
+      border: 1.5px solid #FECDD3;
+      color: #9F1239;
+      padding: 9px 12px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 900;
+    }
+
+    .section-banner-done {
+      background: linear-gradient(135deg, #ECFDF5 0%, #F0FDFA 100%);
+      border: 1.5px solid #A7F3D0;
+      color: #065F46;
+      padding: 9px 12px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 900;
+      margin-top: 6px;
+    }
+
+    /* Division / Budget Allocation Tab Styling */
+    .div-card {
+      background: #FFFFFF;
+      border-radius: 18px;
+      border: 1.5px solid var(--border);
+      padding: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .div-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .div-stat-box {
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .div-spent-box {
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+    }
+
+    .div-spent-val {
+      color: var(--red-spent);
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .div-rem-box {
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+    }
+
+    .div-rem-val-ok {
+      color: var(--emerald-dark);
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .div-rem-val-over {
+      color: var(--red-spent);
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #F1F5F9;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    @media (min-width: 520px) {
+      .modal-bg {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 16px 14px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.18);
+    }
+
+    @media (min-width: 520px) {
+      .modal-card {
+        border-radius: 22px;
+      }
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #F1F5F9;
+      padding-bottom: 8px;
+    }
+
+    .modal-top h3 {
+      font-size: 14.5px;
+      font-weight: 900;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-24px);
+      z-index: 100;
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+  
+    /* Auth Overlay Screen */
+    .auth-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: linear-gradient(150deg, #FFF8F1 0%, #FFE4E6 55%, #FFEDD5 100%);
+    }
+    .auth-screen.hidden {
+      display: none;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 22px 18px;
+      border: 1.5px solid #FECDD3;
+      box-shadow: 0 16px 40px rgba(225, 29, 72, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #FFF1F2;
+      padding: 4px;
+      border-radius: 14px;
+    }
+    .auth-tab {
+      border: none;
+      background: transparent;
+      border-radius: 11px;
+      padding: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .auth-tab.active {
+      background: #FFFFFF;
+      color: var(--coral-dark);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+    .auth-error {
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #B91C1C;
+      padding: 8px 10px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 800;
+      display: none;
+    }
+    .auth-error.show {
+      display: block;
+    }
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 4px;
+    }
+    /* Compact 1-Screen Weekly Menu Table */
+    .menu-table-wrap {
+      background: #FFFFFF;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .menu-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    .menu-tbl th {
+      padding: 8px 4px;
+      font-size: 11.5px;
+      font-weight: 900;
+      text-align: center;
+      border-bottom: 1.5px solid #F1E4D8;
+    }
+    .menu-tbl th:nth-child(1) { width: 22%; background: #FFF1F2; color: #E11D48; }
+    .menu-tbl th:nth-child(2) { width: 39%; background: #FFFBEB; color: #B45309; }
+    .menu-tbl th:nth-child(3) { width: 39%; background: #F5F3FF; color: #6D28D9; }
+    .menu-tbl td {
+      padding: 4px 3px;
+      border-bottom: 1px solid #F1F5F9;
+      vertical-align: middle;
+    }
+    .menu-tbl tr:last-child td { border-bottom: none; }
+    .menu-day-cell {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: var(--coral-dark);
+      background: #FFF9F9;
+      padding: 5px 2px !important;
+    }
+    .menu-cell-inp {
+      width: 100%;
+      border: 1px solid #E2E8F0;
+      background: #FAFAFA;
+      border-radius: 8px;
+      padding: 6px 5px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      outline: none;
+      text-align: center;
+    }
+    .menu-cell-inp:focus {
+      border-color: var(--coral-dark);
+      background: #FFFFFF;
+    }
+
+  </style>
+</head>
+<body>
+  <!-- Login / Register Screen -->
+  <div class="auth-screen" id="authScreen">
+    <div class="auth-card">
+      <div style="text-align:center;">
+        <div style="font-size:38px; margin-bottom:4px;">🏡</div>
+        <h2 style="font-size:19px; font-weight:900; color:var(--coral-dark);">Asma Home</h2>
+        <p style="font-size:12px; color:var(--muted); margin-top:2px;">مصروفي ومنيو البيت — مرتبط بقاعدة البيانات</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabLoginBtn" onclick="switchAuthMode('login')">تسجيل الدخول</button>
+        <button type="button" class="auth-tab" id="tabRegisterBtn" onclick="switchAuthMode('register')">إنشاء حساب</button>
+      </div>
+
+      <div class="auth-error" id="authErrorBox"></div>
+
+      <form id="loginForm" onsubmit="submitLogin(event)" style="display:flex; flex-direction:column; gap:10px;">
+        <div class="field-group">
+          <label class="field-lbl" for="loginIdentifier">اسم المستخدم أو البريد الإلكتروني</label>
+          <input type="text" id="loginIdentifier" class="input-el" required autocomplete="username" placeholder="Asma" />
+        </div>
+        <div class="field-group">
+          <label class="field-lbl" for="loginPassword">كلمة المرور</label>
+          <input type="password" id="loginPassword" class="input-el" required autocomplete="current-password" placeholder="••••••••" />
+        </div>
+        <button type="submit" id="loginSubmitBtn" class="btn btn-coral btn-full" style="padding:11px; font-size:14px;">
+          🔐 دخول للتطبيق
+        </button>
+      </form>
+
+      <form id="registerForm" onsubmit="submitRegister(event)" style="display:none; flex-direction:column; gap:10px;">
+        <div class="field-group">
+          <label class="field-lbl" for="regName">الاسم</label>
+          <input type="text" id="regName" class="input-el" required placeholder="مثال: Asma" />
+        </div>
+        <div class="field-group">
+          <label class="field-lbl" for="regEmail">البريد الإلكتروني (اختياري)</label>
+          <input type="email" id="regEmail" class="input-el" placeholder="asma@example.com" />
+        </div>
+        <div class="field-group">
+          <label class="field-lbl" for="regPassword">كلمة المرور (6 أحرف على الأقل)</label>
+          <input type="password" id="regPassword" class="input-el" required minlength="6" placeholder="••••••••" />
+        </div>
+        <button type="submit" id="regSubmitBtn" class="btn btn-emerald btn-full" style="padding:11px; font-size:14px;">
+          ✨ إنشاء حساب جديد
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sticky Top Header -->
+    <header class="top-header">
+      <div class="header-bar">
+        <div>
+          <h1 class="app-title">🏡 مصروفي ومنيو البيت</h1>
+          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:4px; margin-top:3px;">
+            <span class="month-tag" id="monthLabelTag" style="margin-top:0;">🗓️ ديسمبر 2026</span>
+            <span class="user-pill" id="userBadgeTag">👤 ...</span>
+            <span class="user-pill" id="syncStatusTag" onclick="refreshFromServer(true)" style="cursor:pointer;" title="اضغطي للتحديث من السحابة">☁️ متصل</span>
+          </div>
+        </div>
+        <div class="hdr-btns">
+          <button type="button" class="hdr-btn hdr-btn-glass" onclick="openBackupModal()" title="نسخ احتياطي">💾</button>
+          <button type="button" class="hdr-btn hdr-btn-white" onclick="openNewMonthModal()">🗓️ شهر</button>
+          <button type="button" class="hdr-btn hdr-btn-glass" onclick="logoutUser()" title="تسجيل الخروج">🚪</button>
+        </div>
+      </div>
+
+      <!-- Live 3-Column Financial Summary Bar -->
+      <div class="finance-panel">
+        <div class="fin-box fin-budget">
+          <label for="budgetInput" class="fin-lbl">الشهرية (دج)</label>
+          <input type="number" id="budgetInput" min="0" step="any" value="40000"
+            oninput="onBudgetInput(this.value)" onchange="onBudgetCommit(this.value)" />
+        </div>
+        <div class="fin-box fin-spent">
+          <span class="fin-lbl">المصروف (القائمة)</span>
+          <span class="fin-val" id="spentDisplay">0 دج</span>
+        </div>
+        <div class="fin-box fin-rem-ok" id="remBox">
+          <span class="fin-lbl" id="remLabel">الباقي</span>
+          <span class="fin-val" id="remDisplay">40,000 دج</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-area" id="mainContent"></main>
+
+    <!-- Fixed Bottom Navigation Bar (4 Tabs: المستلزمات | القائمة | التقسيم | المنيو) -->
+    <nav class="bottom-bar" aria-label="التنقل">
+      <button type="button" class="tab-btn active" id="nav-store" onclick="setTab('store')">
+        <span class="tab-ico">🛒</span>
+        <span class="tab-txt">المستلزمات</span>
+      </button>
+      <button type="button" class="tab-btn" id="nav-summary" onclick="setTab('summary')">
+        <span class="tab-badge" id="listCountBadge" style="display:none;">0</span>
+        <span class="tab-ico">🧾</span>
+        <span class="tab-txt">القائمة</span>
+      </button>
+      <button type="button" class="tab-btn" id="nav-division" onclick="setTab('division')">
+        <span class="tab-ico">📊</span>
+        <span class="tab-txt">التقسيم</span>
+      </button>
+      <button type="button" class="tab-btn" id="nav-menu" onclick="setTab('menu')">
+        <span class="tab-ico">🍽️</span>
+        <span class="tab-txt">المنيو</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="toast" id="toastEl"></div>
+  <div class="modal-bg" id="modalBg"><div class="modal-card" id="modalBody"></div></div>
+  <canvas id="exportCanvas" style="display:none;"></canvas>
+
+  <script>
+    // =========================================================================
+    // 1. STORAGE & PRE-POPULATED DATA (PRESERVING ALL USER DATA + PRODUCE PRICES)
+    // =========================================================================
+    const STORAGE_KEY = 'masroufi_dz_app_data';
+    const LEGACY_KEYS = ['masroufi_dz_app_v1', 'masroufi_v5_data'];
+    let memStore = null;
+
+    function loadData() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+        for (const k of LEGACY_KEYS) {
+          const fb = window.localStorage.getItem(k);
+          if (fb) return JSON.parse(fb);
+        }
+      } catch (e) {}
+      return memStore;
+    }
+
+    function saveData(obj) {
+      memStore = JSON.parse(JSON.stringify(obj));
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+      } catch (e) {}
+    }
+
+    const SHOPS = {
+      supermarket: {
+        key: 'supermarket',
+        name: 'السوبيرات',
+        icon: '🛍️',
+        color: '#E11D48',
+        bg: '#FFF1F2',
+        border: '#FECDD3',
+        grad: 'linear-gradient(135deg, #E11D48 0%, #F43F5E 100%)'
+      },
+      vegetables: {
+        key: 'vegetables',
+        name: 'الخضار',
+        icon: '🥬',
+        color: '#059669',
+        bg: '#ECFDF5',
+        border: '#A7F3D0',
+        grad: 'linear-gradient(135deg, #059669 0%, #0D9488 100%)'
+      },
+      herbalist: {
+        key: 'herbalist',
+        name: 'العشاب',
+        icon: '🌿',
+        color: '#D97706',
+        bg: '#FFFBEB',
+        border: '#FDE68A',
+        grad: 'linear-gradient(135deg, #EA580C 0%, #F59E0B 100%)'
+      },
+      butcher: {
+        key: 'butcher',
+        name: 'الجزار',
+        icon: '🥩',
+        color: '#7C3AED',
+        bg: '#F5F3FF',
+        border: '#DDD6FE',
+        grad: 'linear-gradient(135deg, #7C3AED 0%, #6366F1 100%)'
+      }
+    };
+
+    const WATER_BREAD_CARD = {
+      key: 'water_bread',
+      name: 'الماء والخبز',
+      icon: '💧',
+      color: '#0284C7',
+      bg: '#F0F9FF',
+      border: '#BAE6FD',
+      grad: 'linear-gradient(135deg, #0284C7 0%, #0EA5E9 100%)'
+    };
+
+    const DEFAULT_SUPER_SUBCATS = [
+      { key: 'water_bread', name: 'الماء والخبز', icon: '💧', bg: '#F0F9FF', fg: '#0284C7' },
+      { key: 'legumes', name: 'بقوليات', icon: '🫘', bg: '#FFFBEB', fg: '#B45309' },
+      { key: 'oils', name: 'زيوت و زبدة', icon: '🫒', bg: '#ECFDF5', fg: '#047857' },
+      { key: 'dairy', name: 'حليب و فرامج', icon: '🧀', bg: '#EEF2FF', fg: '#4338CA' },
+      { key: 'cleaning', name: 'مواد التنظيف', icon: '🧼', bg: '#F0FDFA', fg: '#0F766E' },
+      { key: 'canned', name: 'معلبات', icon: '🥫', bg: '#FFF1F2', fg: '#E11D48' },
+      { key: 'grains', name: 'حبوب', icon: '🌾', bg: '#FEF3C7', fg: '#92400E' },
+      { key: 'staples', name: 'مواد أساسية ومشروبات', icon: '☕', bg: '#FFF7ED', fg: '#C2410C' },
+      { key: 'baking', name: 'مستلزمات الحلويات', icon: '🧁', bg: '#FDF2F8', fg: '#BE185D' },
+      { key: 'frozen', name: 'مجمدات', icon: '❄️', bg: '#ECFEFF', fg: '#0E7490' },
+      { key: 'baby', name: 'مستلزمات البيبي', icon: '🍼', bg: '#F5F3FF', fg: '#6D28D9' }
+    ];
+
+    const HERB_SUBCATS = [
+      { key: 'nuts', name: 'مكسرات', icon: '🥜', bg: '#FEF3C7', fg: '#92400E' },
+      { key: 'spices', name: 'توابل', icon: '🌶️', bg: '#FFEDD5', fg: '#C2410C' }
+    ];
+
+    const VEG_SUBCATS = [
+      { key: 'veg', name: 'خضر', icon: '🥕', unitType: 'weight', unitLabel: 'كغ', bg: '#ECFDF5', fg: '#059669' },
+      { key: 'fruits', name: 'فواكه', icon: '🍎', unitType: 'weight', unitLabel: 'كغ', bg: '#FFF1F2', fg: '#E11D48' },
+      { key: 'herbs_veg', name: 'ورقيات', icon: '🌿', unitType: 'bunch', unitLabel: 'ربطة', bg: '#F0FDFA', fg: '#0D9488' }
+    ];
+
+    // Realistic Algerian market prices (DZD) for produce items
+    const PRODUCE_DEFAULT_PRICES = {
+      'بطاطا': 80,
+      'بصل': 60,
+      'طماطم': 120,
+      'فلفل حلو': 140,
+      'فلفل حار': 160,
+      'باذنجان': 100,
+      'جزر': 80,
+      'بسباس': 90,
+      'شفلور': 100,
+      'خيار': 110,
+      'جريوات': 120,
+      'لفت': 70,
+      'ليمون': 150,
+      'دقلة': 450,
+      'فاكهة': 250,
+      'قسبر/معدنوس': 30,
+      'سلطة (خس)': 60,
+      'نعناع': 30,
+      'سلق': 40
+    };
+
+    function getSuggestedProducePrice(name, subCat) {
+      const n = (name || '').trim();
+      if (PRODUCE_DEFAULT_PRICES[n] !== undefined) return PRODUCE_DEFAULT_PRICES[n];
+      for (const [key, val] of Object.entries(PRODUCE_DEFAULT_PRICES)) {
+        if (n.includes(key)) return val;
+      }
+      if (subCat === 'herbs_veg') return 35;
+      if (subCat === 'fruits') return 220;
+      return 100;
+    }
+
+    function normalizeVegSubCat(rawSub, name) {
+      if (rawSub === 'veg' || rawSub === 'خضر') return 'veg';
+      if (rawSub === 'fruits' || rawSub === 'فواكه') return 'fruits';
+      if (rawSub === 'herbs_veg' || rawSub === 'ورقيات') return 'herbs_veg';
+
+      const n = (name || '').trim();
+      const leafyKw = ['قسبر', 'معدنوس', 'نعناع', 'سلطة', 'خس', 'سلق', 'سبانخ', 'كرافس', 'بصل أخضر'];
+      const fruitKw = ['ليمون', 'دقلة', 'فاكهة', 'فواكه', 'تفاح', 'موز', 'برتقال', 'عنب', 'فراولة', 'بطيخ', 'دلاع', 'خوخ', 'مشمش', 'رمان', 'تين', 'كرموس'];
+      if (leafyKw.some(k => n.includes(k))) return 'herbs_veg';
+      if (fruitKw.some(k => n.includes(k))) return 'fruits';
+      return 'veg';
+    }
+
+    function fmtBunchCount(n) {
+      const v = Number(n) || 0;
+      if (v === 1) return '1 ربطة';
+      if (v === 2) return '2 ربطتان';
+      if (v >= 3 && v <= 10) return `${v} ربطات`;
+      return `${v} ربطة`;
+    }
+
+    const SEED_PRODUCTS = [
+      // 1. سوبيرات - الماء والخبز
+      { shop: 'supermarket', subCat: 'water_bread', name: 'بيدون ماء 5L', price: 80 },
+      { shop: 'supermarket', subCat: 'water_bread', name: 'خبز', price: 15 },
+
+      // 2. سوبيرات - بقوليات
+      { shop: 'supermarket', subCat: 'legumes', name: 'حمص 1 كغ', price: 480 },
+      { shop: 'supermarket', subCat: 'legumes', name: 'حمص 500 غ', price: 240 },
+      { shop: 'supermarket', subCat: 'legumes', name: 'لوبيا بيضاء 1 كغ', price: 370 },
+      { shop: 'supermarket', subCat: 'legumes', name: 'لوبيا بيضاء 500 غ', price: 190 },
+      { shop: 'supermarket', subCat: 'legumes', name: 'أرز مفور 1 كغ', price: 160 },
+      { shop: 'supermarket', subCat: 'legumes', name: 'أرز مفور 500 غ', price: 85 },
+      { shop: 'supermarket', subCat: 'legumes', name: 'عدس بني 1 كغ', price: 260 },
+      { shop: 'supermarket', subCat: 'legumes', name: 'عدس بني 500 غ', price: 82 },
+      { shop: 'supermarket', subCat: 'legumes', name: 'عدس برتقالي 1 كغ', price: 380 },
+      { shop: 'supermarket', subCat: 'legumes', name: 'عدس برتقالي 500 غ', price: 195 },
+
+      // 3. سوبيرات - زيوت و زبدة
+      { shop: 'supermarket', subCat: 'oils', name: 'زيت إيليو 5L', price: 650 },
+      { shop: 'supermarket', subCat: 'oils', name: 'زيت زيتون 1L', price: 800 },
+      { shop: 'supermarket', subCat: 'oils', name: 'زبدة الحضنة 250g', price: 650 },
+      { shop: 'supermarket', subCat: 'oils', name: 'مارغرين 500g', price: 215 },
+
+      // 4. سوبيرات - حليب و فرامج
+      { shop: 'supermarket', subCat: 'dairy', name: 'فرماج مثلثات 24 قطعة', price: 425 },
+      { shop: 'supermarket', subCat: 'dairy', name: 'فرماج مثلثات 16 قطعة', price: 290 },
+      { shop: 'supermarket', subCat: 'dairy', name: 'فرماج مثلثات 8 قطع', price: 140 },
+      { shop: 'supermarket', subCat: 'dairy', name: 'فرماج مثلثات تحضيرة 24 قطعة', price: 260 },
+      { shop: 'supermarket', subCat: 'dairy', name: 'فرماج مثلثات تحضيرة 16 قطعة', price: 180 },
+      { shop: 'supermarket', subCat: 'dairy', name: 'بودة فرماج', price: 450 },
+      { shop: 'supermarket', subCat: 'dairy', name: 'حليب كانديا كوشيطة', price: 870 },
+
+      // 5. سوبيرات - مواد التنظيف
+      { shop: 'supermarket', subCat: 'cleaning', name: 'إيزيس', price: 185 },
+      { shop: 'supermarket', subCat: 'cleaning', name: 'أومو ماشينة لايف 3L', price: 750 },
+      { shop: 'supermarket', subCat: 'cleaning', name: 'جافيل عادي', price: 100 },
+      { shop: 'supermarket', subCat: 'cleaning', name: 'جافيل رغوي', price: 140 },
+      { shop: 'supermarket', subCat: 'cleaning', name: 'صابون القلعة', price: 90 },
+      { shop: 'supermarket', subCat: 'cleaning', name: 'صابون معطر', price: 85 },
+      { shop: 'supermarket', subCat: 'cleaning', name: 'شامبو سانسيلك', price: 370 },
+      { shop: 'supermarket', subCat: 'cleaning', name: 'صانيبو أمير', price: 160 },
+      { shop: 'supermarket', subCat: 'cleaning', name: 'ساشيات لا بوبال', price: 165 },
+      { shop: 'supermarket', subCat: 'cleaning', name: 'ساشيات الكونجيلاسيو', price: 120 },
+
+      // 6. سوبيرات - معلبات
+      { shop: 'supermarket', subCat: 'canned', name: 'تونة بالزيت (كارطونة 3 علب صغار)', price: 305 },
+      { shop: 'supermarket', subCat: 'canned', name: 'تونة طماطم (كارطونة 3 علب صغار)', price: 195 },
+      { shop: 'supermarket', subCat: 'canned', name: 'ذرة معلبة', price: 230 },
+      { shop: 'supermarket', subCat: 'canned', name: 'طماطم معلبة ازدهار 1 كغ', price: 355 },
+      { shop: 'supermarket', subCat: 'canned', name: 'هريسة', price: 80 },
+
+      // 7. سوبيرات - حبوب
+      { shop: 'supermarket', subCat: 'grains', name: 'الدقيق', price: 450 },
+      { shop: 'supermarket', subCat: 'grains', name: 'الفرينة', price: 370 },
+      { shop: 'supermarket', subCat: 'grains', name: 'مقروني', price: 65 },
+      { shop: 'supermarket', subCat: 'grains', name: 'سباقيتي', price: 90 },
+
+      // 8. سوبيرات - مواد أساسية ومشروبات
+      { shop: 'supermarket', subCat: 'staples', name: 'قهوة', price: 250 },
+      { shop: 'supermarket', subCat: 'staples', name: 'سكر', price: 95 },
+      { shop: 'supermarket', subCat: 'staples', name: 'شكولا أوبتيلا', price: 380 },
+
+      // 9. سوبيرات - مستلزمات الحلويات
+      { shop: 'supermarket', subCat: 'baking', name: 'خميرة خبز', price: 175 },
+      { shop: 'supermarket', subCat: 'baking', name: 'خميرة الحلويات', price: 100 },
+      { shop: 'supermarket', subCat: 'baking', name: 'علبة شانتي المرجان', price: 280 },
+      { shop: 'supermarket', subCat: 'baking', name: 'علبة كاكاو المرجان', price: 240 },
+      { shop: 'supermarket', subCat: 'baking', name: 'نشاء', price: 110 },
+
+      // 10. سوبيرات - مجمدات
+      { shop: 'supermarket', subCat: 'frozen', name: 'الجلبانة الكونجلي', price: 320 },
+
+      // الخضار - خضر (1 كغ)
+      { shop: 'vegetables', subCat: 'veg', unitType: 'weight', name: 'بطاطا', price: 80 },
+      { shop: 'vegetables', subCat: 'veg', unitType: 'weight', name: 'بصل', price: 60 },
+      { shop: 'vegetables', subCat: 'veg', unitType: 'weight', name: 'طماطم', price: 120 },
+      { shop: 'vegetables', subCat: 'veg', unitType: 'weight', name: 'فلفل حلو', price: 140 },
+      { shop: 'vegetables', subCat: 'veg', unitType: 'weight', name: 'فلفل حار', price: 160 },
+      { shop: 'vegetables', subCat: 'veg', unitType: 'weight', name: 'باذنجان', price: 100 },
+      { shop: 'vegetables', subCat: 'veg', unitType: 'weight', name: 'جزر', price: 80 },
+      { shop: 'vegetables', subCat: 'veg', unitType: 'weight', name: 'بسباس', price: 90 },
+      { shop: 'vegetables', subCat: 'veg', unitType: 'weight', name: 'شفلور', price: 100 },
+      { shop: 'vegetables', subCat: 'veg', unitType: 'weight', name: 'خيار', price: 110 },
+      { shop: 'vegetables', subCat: 'veg', unitType: 'weight', name: 'جريوات', price: 120 },
+      { shop: 'vegetables', subCat: 'veg', unitType: 'weight', name: 'لفت', price: 70 },
+
+      // الخضار - فواكه (1 كغ)
+      { shop: 'vegetables', subCat: 'fruits', unitType: 'weight', name: 'ليمون', price: 150 },
+      { shop: 'vegetables', subCat: 'fruits', unitType: 'weight', name: 'دقلة', price: 450 },
+      { shop: 'vegetables', subCat: 'fruits', unitType: 'weight', name: 'فاكهة', price: 250 },
+
+      // الخضار - ورقيات (1 ربطة)
+      { shop: 'vegetables', subCat: 'herbs_veg', unitType: 'bunch', name: 'قسبر/معدنوس', price: 30 },
+      { shop: 'vegetables', subCat: 'herbs_veg', unitType: 'bunch', name: 'سلطة (خس)', price: 60 },
+      { shop: 'vegetables', subCat: 'herbs_veg', unitType: 'bunch', name: 'نعناع', price: 30 },
+      { shop: 'vegetables', subCat: 'herbs_veg', unitType: 'bunch', name: 'سلق', price: 40 },
+
+      // العشاب - مكسرات
+      { shop: 'herbalist', subCat: 'nuts', name: 'لوز', price: 1800 },
+      { shop: 'herbalist', subCat: 'nuts', name: 'جوز', price: 1600 },
+      { shop: 'herbalist', subCat: 'nuts', name: 'كاوكاو', price: 650 },
+      { shop: 'herbalist', subCat: 'nuts', name: 'جلجلانية', price: 700 },
+
+      // العشاب - توابل
+      { shop: 'herbalist', subCat: 'spices', name: 'الفريك', price: 450 },
+      { shop: 'herbalist', subCat: 'spices', name: 'فلفل أحمر حلو', price: 900 },
+      { shop: 'herbalist', subCat: 'spices', name: 'القسبر', price: 800 },
+      { shop: 'herbalist', subCat: 'spices', name: 'فلفل أكحل', price: 1600 },
+      { shop: 'herbalist', subCat: 'spices', name: 'راس الحانوت', price: 1000 },
+      { shop: 'herbalist', subCat: 'spices', name: 'كاري', price: 1100 },
+
+      // الجزار
+      { shop: 'butcher', name: 'دجاجة', price: 450, byWeight: true },
+      { shop: 'butcher', name: 'بلاطو بيض', price: 520, byWeight: false },
+      { shop: 'butcher', name: 'لحم مرحي', price: 1600, byWeight: true }
+    ];
+
+    const DAYS_AR = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
+    const WEEK_NAMES = ['الأسبوع الأول', 'الأسبوع الثاني', 'الأسبوع الثالث', 'الأسبوع الرابع', 'الأسبوع الخامس'];
+
+    function uid(p = 'id') {
+      return `${p}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    function fmtDZD(n) {
+      const v = Math.round((Number(n) || 0) * 100) / 100;
+      return `${v.toLocaleString('fr-DZ')} دج`;
+    }
+
+    function calcGrams(dzd, pricePerKg) {
+      const a = Number(dzd) || 0;
+      const p = Number(pricePerKg) || 0;
+      if (a <= 0 || p <= 0) return 0;
+      return Math.round((a / p) * 1000);
+    }
+
+    function fmtGrams(g) {
+      if (!g || g <= 0) return '';
+      if (g >= 1000) return `≈ ${Math.round((g / 1000) * 100) / 100} كغ`;
+      return `≈ ${g} غ`;
+    }
+
+    function addDays(dateStr, days) {
+      if (!dateStr) return '';
+      const parts = dateStr.split('-');
+      if (parts.length !== 3) return '';
+      const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      d.setDate(d.getDate() + days);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function makeWeek(idx, startDate = '') {
+      return {
+        id: uid('wk'),
+        title: WEEK_NAMES[idx] || `الأسبوع ${idx + 1}`,
+        startDate,
+        endDate: startDate ? addDays(startDate, 6) : '',
+        days: DAYS_AR.map(name => ({ dayName: name, lunch: '', dinner: '' }))
+      };
+    }
+
+    function makeDefaultAllocations() {
+      return {
+        supermarket: 0,
+        vegetables: 0,
+        herbalist: 0,
+        butcher: 0,
+        water_bread: 0
+      };
+    }
+
+    function makeDefaultState() {
+      return {
+        monthName: 'ديسمبر 2026',
+        budget: 40000,
+        vegManualTotal: 0,
+        allocations: makeDefaultAllocations(),
+        subCategories: DEFAULT_SUPER_SUBCATS.map(s => ({ ...s })),
+        catalog: SEED_PRODUCTS.map(p => ({ id: uid('prd'), ...p })),
+        shoppingList: [],
+        weeks: [makeWeek(0), makeWeek(1), makeWeek(2), makeWeek(3)]
+      };
+    }
+
+    // Smart storage migration: preserves all user edits/menus/list items while populating zero-priced produce items
+    function migrateState(saved) {
+      if (!Array.isArray(saved.subCategories) || saved.subCategories.length === 0) {
+        saved.subCategories = DEFAULT_SUPER_SUBCATS.map(s => ({ ...s }));
+      } else {
+        const wbIdx = saved.subCategories.findIndex(s => s.key === 'water_bread');
+        if (wbIdx === -1) {
+          saved.subCategories.unshift({ key: 'water_bread', name: 'الماء والخبز', icon: '💧', bg: '#F0F9FF', fg: '#0284C7' });
+        } else if (wbIdx > 0) {
+          const [wbObj] = saved.subCategories.splice(wbIdx, 1);
+          saved.subCategories.unshift(wbObj);
+        }
+        // Ensure baby category exists
+        if (!saved.subCategories.some(s => s.key === 'baby')) {
+          saved.subCategories.push({ key: 'baby', name: 'مستلزمات البيبي', icon: '🍼', bg: '#F5F3FF', fg: '#6D28D9' });
+        }
+      }
+
+      // Map legacy supermarket subCat keys ('oils_butter' -> 'oils', 'dairy_cheese' -> 'dairy') if needed
+      const validSuperKeys = new Set(saved.subCategories.map(s => s.key));
+      const keyAlias = { oils_butter: 'oils', dairy_cheese: 'dairy' };
+
+      let hasWater = false;
+      let hasBread = false;
+      saved.catalog.forEach(p => {
+        if (p.shop === 'supermarket') {
+          if (p.subCat && keyAlias[p.subCat] && !validSuperKeys.has(p.subCat) && validSuperKeys.has(keyAlias[p.subCat])) {
+            p.subCat = keyAlias[p.subCat];
+          }
+          const n = (p.name || '').trim();
+          if (n.includes('بيدون ماء') || n === 'ماء') {
+            p.subCat = 'water_bread';
+            hasWater = true;
+          }
+          if (n === 'خبز' || n.startsWith('خبز ')) {
+            p.subCat = 'water_bread';
+            hasBread = true;
+          }
+        } else if (p.shop === 'vegetables') {
+          const normSub = normalizeVegSubCat(p.subCat || p.subCategory, p.name);
+          p.subCat = normSub;
+          p.subCategory = normSub;
+          p.unitType = normSub === 'herbs_veg' ? 'bunch' : 'weight';
+          if (!(Number(p.price) > 0)) {
+            p.price = getSuggestedProducePrice(p.name, normSub);
+          }
+        }
+      });
+
+      if (!hasBread) {
+        saved.catalog.unshift({ id: uid('prd'), shop: 'supermarket', subCat: 'water_bread', name: 'خبز', price: 15 });
+      }
+      if (!hasWater) {
+        saved.catalog.unshift({ id: uid('prd'), shop: 'supermarket', subCat: 'water_bread', name: 'بيدون ماء 5L', price: 80 });
+      }
+
+      // Ensure default leafy greens exist in vegetables catalog
+      const defaultLeafy = [
+        { name: 'قسبر/معدنوس', price: 30 },
+        { name: 'سلطة (خس)', price: 60 },
+        { name: 'نعناع', price: 30 },
+        { name: 'سلق', price: 40 }
+      ];
+      defaultLeafy.forEach(lf => {
+        const exists = saved.catalog.some(p => p.shop === 'vegetables' && (p.name || '').trim() === lf.name);
+        if (!exists) {
+          saved.catalog.push({
+            id: uid('prd'),
+            shop: 'vegetables',
+            subCat: 'herbs_veg',
+            subCategory: 'herbs_veg',
+            unitType: 'bunch',
+            name: lf.name,
+            price: lf.price
+          });
+        }
+      });
+
+      // Migrate active shopping list items
+      if (!Array.isArray(saved.shoppingList)) saved.shoppingList = [];
+      saved.shoppingList.forEach(it => {
+        if (typeof it.bought !== 'boolean' && typeof it.checked === 'boolean') {
+          it.bought = it.checked;
+        }
+        if (it.shop === 'supermarket') {
+          if (it.subCat && keyAlias[it.subCat] && !validSuperKeys.has(it.subCat) && validSuperKeys.has(keyAlias[it.subCat])) {
+            it.subCat = keyAlias[it.subCat];
+          }
+          const n = (it.name || '').trim();
+          if (n.includes('بيدون ماء') || n === 'ماء' || n === 'خبز' || n.startsWith('خبز ')) {
+            it.subCat = 'water_bread';
+          }
+        } else if (it.shop === 'vegetables') {
+          const normSub = normalizeVegSubCat(it.subCat || it.subCategory, it.name);
+          it.subCat = normSub;
+          it.subCategory = normSub;
+          it.unitType = normSub === 'herbs_veg' ? 'bunch' : 'weight';
+          if (!(Number(it.unitPrice) > 0)) {
+            const matchedProd = it.prodId ? saved.catalog.find(p => p.id === it.prodId) : null;
+            it.unitPrice = matchedProd ? matchedProd.price : getSuggestedProducePrice(it.name, normSub);
+          }
+        }
+      });
+
+      if (!saved.allocations || typeof saved.allocations !== 'object') {
+        saved.allocations = makeDefaultAllocations();
+      } else {
+        saved.allocations = { ...makeDefaultAllocations(), ...saved.allocations };
+      }
+
+      if (!Array.isArray(saved.weeks) || saved.weeks.length === 0) {
+        saved.weeks = [makeWeek(0), makeWeek(1), makeWeek(2), makeWeek(3)];
+      }
+      if (typeof saved.budget !== 'number') saved.budget = 40000;
+      if (typeof saved.vegManualTotal !== 'number') saved.vegManualTotal = 0;
+      if (!saved.monthName) saved.monthName = 'ديسمبر 2026';
+
+      return saved;
+    }
+
+    let state = null;
+    const ui = {
+      tab: 'store',
+      shop: 'supermarket',
+      superSubFilter: 'all',
+      herbSubFilter: 'all',
+      vegSubFilter: 'all',
+      vegManualOpen: false,
+      search: '',
+      weekIdx: 0
+    };
+
+    let currentUser = null;
+    let syncTimer = null;
+
+    function setSyncBadge(text, bg) {
+      const el = document.getElementById('syncStatusTag');
+      if (!el) return;
+      el.textContent = text;
+      if (bg) el.style.background = bg;
+    }
+
+    function showAuthError(msg) {
+      const el = document.getElementById('authErrorBox');
+      if (!el) return;
+      if (msg) {
+        el.textContent = msg;
+        el.classList.add('show');
+      } else {
+        el.textContent = '';
+        el.classList.remove('show');
+      }
+    }
+
+    function switchAuthMode(mode) {
+      showAuthError('');
+      const isLogin = mode === 'login';
+      document.getElementById('loginForm').style.display = isLogin ? 'flex' : 'none';
+      document.getElementById('registerForm').style.display = isLogin ? 'none' : 'flex';
+      document.getElementById('tabLoginBtn').classList.toggle('active', isLogin);
+      document.getElementById('tabRegisterBtn').classList.toggle('active', !isLogin);
+    }
+
+    function enterApp(user, serverState) {
+      currentUser = user;
+      const badge = document.getElementById('userBadgeTag');
+      if (badge) badge.textContent = `👤 ${user.name}`;
+      if (serverState && Array.isArray(serverState.catalog) && serverState.catalog.length > 0) {
+        state = migrateState(serverState);
+      } else {
+        state = makeDefaultState();
+      }
+      if (state.vegManualTotal > 0) ui.vegManualOpen = true;
+      saveData(state);
+      document.getElementById('authScreen').classList.add('hidden');
+      setSyncBadge('☁️ محفوظ', 'rgba(16, 185, 129, 0.32)');
+      render();
+    }
+
+    async function submitLogin(e) {
+      e.preventDefault();
+      showAuthError('');
+      const identifier = (document.getElementById('loginIdentifier').value || '').trim();
+      const password = document.getElementById('loginPassword').value || '';
+      if (!identifier || !password) {
+        showAuthError('يرجى إدخال اسم المستخدم وكلمة المرور');
+        return;
+      }
+
+      const btn = document.getElementById('loginSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'جاري الدخول...';
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ identifier, email: identifier, username: identifier, password })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showAuthError(data.error || 'تعذر تسجيل الدخول');
+        } else {
+          enterApp(data.user, data.state);
+          toast(`مرحباً بكِ يا ${data.user.name} 🏡`);
+        }
+      } catch (err) {
+        showAuthError('تعذر الاتصال بالخادم. تأكدي من تشغيل npm start وفتح http://localhost:3000');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔐 دخول للتطبيق';
+      }
+    }
+
+    async function submitRegister(e) {
+      e.preventDefault();
+      showAuthError('');
+      const name = (document.getElementById('regName').value || '').trim();
+      const email = (document.getElementById('regEmail').value || '').trim();
+      const password = document.getElementById('regPassword').value || '';
+
+      const btn = document.getElementById('regSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'جاري إنشاء الحساب...';
+      try {
+        const res = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ name, email, password })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showAuthError(data.error || 'تعذر إنشاء الحساب');
+        } else {
+          enterApp(data.user, data.state);
+          toast(`🎉 تم إنشاء حساب ${data.user.name} بنجاح`);
+        }
+      } catch (err) {
+        showAuthError('تعذر الاتصال بالخادم. تأكدي من تشغيل npm start');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✨ إنشاء حساب جديد';
+      }
+    }
+
+    async function logoutUser() {
+      try {
+        await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
+      } catch (e) {}
+      currentUser = null;
+      document.getElementById('authScreen').classList.remove('hidden');
+      document.getElementById('loginPassword').value = '';
+      showAuthError('');
+      toast('👋 تم تسجيل الخروج');
+    }
+
+    async function boot() {
+      try {
+        const res = await fetch('/api/auth/me', { credentials: 'same-origin' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.user) {
+            enterApp(data.user, data.state);
+            return;
+          }
+        }
+      } catch (e) {}
+      document.getElementById('authScreen').classList.remove('hidden');
+    }
+
+    function sync() {
+      saveData(state);
+      if (!currentUser) return;
+      setSyncBadge('⏳ جاري الحفظ...', 'rgba(245, 158, 11, 0.35)');
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(async () => {
+        syncTimer = null;
+        isSavingToServer = true;
+        try {
+          const res = await fetch('/api/state', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({ state })
+          });
+          if (res.ok) {
+            setSyncBadge('☁️ محفوظ', 'rgba(16, 185, 129, 0.32)');
+          } else {
+            setSyncBadge('⚠️ لم يُحفظ', 'rgba(220, 38, 38, 0.4)');
+          }
+        } catch (err) {
+          setSyncBadge('⚠️ غير متصل', 'rgba(220, 38, 38, 0.4)');
+        } finally {
+          isSavingToServer = false;
+        }
+      }, 350);
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toastEl');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    // =========================================================================
+    // 2. REAL-TIME FINANCIAL ENGINE (INCLUDING 5-BUCKET DIVISION TOTALS)
+    // =========================================================================
+    function isWaterBreadItem(item) {
+      return item.shop === 'supermarket' && item.subCat === 'water_bread';
+    }
+
+    function getItemLineCost(item, isVegManual) {
+      if (item.shop === 'herbalist') {
+        return Math.round((Number(item.qty) || 0) * 100) / 100;
+      }
+      if (item.shop === 'vegetables') {
+        if (isVegManual) return 0;
+        return Math.round((Number(item.qty) || 0) * (Number(item.unitPrice) || 0) * 100) / 100;
+      }
+      return Math.round((Number(item.qty) || 0) * (Number(item.unitPrice) || 0) * 100) / 100;
+    }
+
+    function calcSummary() {
+      const budget = Math.max(0, Number(state.budget) || 0);
+      const vegManualTotal = Math.max(0, Number(state.vegManualTotal) || 0);
+      const isVegManual = vegManualTotal > 0;
+
+      const divisionSpent = {
+        supermarket: 0,
+        vegetables: 0,
+        herbalist: 0,
+        butcher: 0,
+        water_bread: 0
+      };
+
+      const pendingWaterBread = [];
+      const boughtWaterBread = [];
+      let pendingWaterBreadTotal = 0;
+
+      const pendingShopTotals = { supermarket: 0, vegetables: 0, herbalist: 0, butcher: 0 };
+      const pendingGroups = { supermarket: [], vegetables: [], herbalist: [], butcher: [] };
+      const boughtGroups = { supermarket: [], vegetables: [], herbalist: [], butcher: [] };
+
+      let boughtCount = 0;
+      let pendingCount = 0;
+
+      state.shoppingList.forEach(item => {
+        const cost = getItemLineCost(item, isVegManual);
+        const grams = item.shop === 'herbalist' ? calcGrams(cost, item.unitPrice) : 0;
+        const row = { ...item, lineCost: cost, approxGrams: grams };
+
+        if (isWaterBreadItem(item)) {
+          divisionSpent.water_bread += cost;
+          if (item.bought) {
+            boughtCount++;
+            boughtWaterBread.push(row);
+          } else {
+            pendingCount++;
+            pendingWaterBreadTotal += cost;
+            pendingWaterBread.push(row);
+          }
+        } else if (divisionSpent[item.shop] !== undefined) {
+          divisionSpent[item.shop] += cost;
+          if (item.bought) {
+            boughtCount++;
+            boughtGroups[item.shop].push(row);
+          } else {
+            pendingCount++;
+            pendingShopTotals[item.shop] += cost;
+            pendingGroups[item.shop].push(row);
+          }
+        }
+      });
+
+      if (isVegManual) {
+        divisionSpent.vegetables = vegManualTotal;
+        pendingShopTotals.vegetables = vegManualTotal;
+      }
+
+      const spent =
+        divisionSpent.supermarket +
+        divisionSpent.vegetables +
+        divisionSpent.herbalist +
+        divisionSpent.butcher +
+        divisionSpent.water_bread;
+
+      const pendingTotal =
+        pendingWaterBreadTotal +
+        pendingShopTotals.supermarket +
+        pendingShopTotals.vegetables +
+        pendingShopTotals.herbalist +
+        pendingShopTotals.butcher;
+
+      const remaining = budget - spent;
+
+      return {
+        budget,
+        spent,
+        pendingTotal,
+        remaining,
+        divisionSpent,
+        pendingWaterBread,
+        boughtWaterBread,
+        pendingWaterBreadTotal,
+        pendingShopTotals,
+        pendingGroups,
+        boughtGroups,
+        vegManualTotal,
+        isVegManual,
+        totalItems: state.shoppingList.length,
+        boughtCount,
+        pendingCount,
+        hasItems: state.shoppingList.length > 0 || isVegManual,
+        hasPendingItems: pendingCount > 0 || isVegManual
+      };
+    }
+
+    function onBudgetInput(val) {
+      state.budget = Math.max(0, parseFloat(val) || 0);
+      sync();
+      updateHeaderBar(false);
+      if (ui.tab === 'division') {
+        updateDivisionLiveUI();
+      }
+    }
+
+    function onBudgetCommit(val) {
+      state.budget = Math.max(0, parseFloat(val) || 0);
+      sync();
+      render();
+      toast('✅ تم حفظ مبلغ الشهرية');
+    }
+
+    function updateHeaderBar(updateInput = true) {
+      const s = calcSummary();
+      document.getElementById('monthLabelTag').textContent = `🗓️ ${state.monthName}`;
+
+      const inp = document.getElementById('budgetInput');
+      if (updateInput && inp && document.activeElement !== inp) {
+        inp.value = s.budget;
+      }
+
+      document.getElementById('spentDisplay').textContent = fmtDZD(s.spent);
+      document.getElementById('remDisplay').textContent = fmtDZD(s.remaining);
+
+      const remBox = document.getElementById('remBox');
+      const remLbl = document.getElementById('remLabel');
+      if (s.remaining < 0) {
+        remBox.className = 'fin-box fin-rem-over';
+        remLbl.textContent = '⚠️ تجاوز';
+      } else {
+        remBox.className = 'fin-box fin-rem-ok';
+        remLbl.textContent = 'الباقي';
+      }
+
+      const badge = document.getElementById('listCountBadge');
+      const count = s.pendingCount + (s.isVegManual && s.pendingGroups.vegetables.length === 0 ? 1 : 0);
+      if (count > 0) {
+        badge.textContent = count;
+        badge.style.display = 'flex';
+      } else {
+        badge.style.display = 'none';
+      }
+
+      ['store', 'summary', 'division', 'menu'].forEach(t => {
+        document.getElementById(`nav-${t}`)?.classList.toggle('active', ui.tab === t);
+      });
+    }
+
+    function setTab(tab) {
+      ui.tab = tab;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 3. SHOPPING LIST ACTIONS (CHECKED ITEMS STAY SEPARATE FROM NEW ADDS)
+    // =========================================================================
+    function findUncheckedInListByProd(prodId) {
+      return state.shoppingList.find(it => it.prodId === prodId && !it.bought);
+    }
+
+    function upsertListFromCatalog(prodId, val, exact = false) {
+      const prod = state.catalog.find(p => p.id === prodId);
+      if (!prod) return;
+
+      let existing = findUncheckedInListByProd(prodId);
+      if (!existing) {
+        const initQty = exact ? Math.max(0, Number(val) || 0) : Math.max(0, Number(val) || 1);
+        if (initQty <= 0) return;
+        state.shoppingList.unshift({
+          id: uid('li'),
+          prodId: prod.id,
+          shop: prod.shop,
+          subCat: prod.subCat || null,
+          unitType: prod.unitType || null,
+          byWeight: Boolean(prod.byWeight),
+          name: prod.name,
+          unitPrice: Number(prod.price) || 0,
+          qty: Math.round(initQty * 100) / 100,
+          bought: false,
+          createdAt: Date.now()
+        });
+      } else {
+        const nextQty = exact
+          ? Math.max(0, Math.round((Number(val) || 0) * 100) / 100)
+          : Math.max(0, Math.round(((Number(existing.qty) || 0) + Number(val)) * 100) / 100);
+        if (nextQty <= 0) {
+          state.shoppingList = state.shoppingList.filter(x => x.id !== existing.id);
+        } else {
+          existing.qty = nextQty;
+        }
+      }
+
+      sync();
+      render();
+      const s = calcSummary();
+      const whereTxt = prod.subCat === 'water_bread' ? 'في بداية القائمة (الماء والخبز)' : 'للقائمة';
+      toast(`🧾 تمت الإضافة ${whereTxt} — الباقي: ${fmtDZD(s.remaining)}`);
+    }
+
+    function stepListItem(itemId, delta) {
+      const idx = state.shoppingList.findIndex(x => x.id === itemId);
+      if (idx === -1) return;
+      const it = state.shoppingList[idx];
+      const next = Math.max(0, Math.round(((Number(it.qty) || 0) + delta) * 100) / 100);
+      if (next <= 0) {
+        state.shoppingList.splice(idx, 1);
+      } else {
+        it.qty = next;
+      }
+      sync();
+      render();
+      const s = calcSummary();
+      toast(`🧾 الباقي: ${fmtDZD(s.remaining)}`);
+    }
+
+    function toggleBought(itemId) {
+      const it = state.shoppingList.find(x => x.id === itemId);
+      if (!it) return;
+      it.bought = !it.bought;
+      sync();
+      render();
+      toast(it.bought ? `✅ تم التأشير على "${it.name}" كمُشترى` : `↩️ أُعيد "${it.name}" إلى المشتريات المتبقية`);
+    }
+
+    function removeListItem(itemId) {
+      const target = state.shoppingList.find(x => x.id === itemId);
+      if (!target) return;
+      state.shoppingList = state.shoppingList.filter(x => x.id !== itemId);
+      sync();
+      render();
+      const s = calcSummary();
+      toast(`↩️ تم حذف "${target.name}" — الباقي: ${fmtDZD(s.remaining)}`);
+    }
+
+    function getSuperSubCat(key) {
+      return state.subCategories.find(s => s.key === key) || state.subCategories[0];
+    }
+
+    // =========================================================================
+    // 4. TAB 1: STORE & CATALOG (المستلزمات)
+    // =========================================================================
+    function renderProductCard(prod, sInfo, shopObj) {
+      const inList = findUncheckedInListByProd(prod.id);
+      const boughtCountForProd = state.shoppingList.filter(it => it.prodId === prod.id && it.bought).length;
+      const qty = inList ? Number(inList.qty) || 0 : 0;
+      const hasPrice = Number(prod.price) > 0;
+      const isWB = prod.subCat === 'water_bread';
+      const cardAccent = isWB ? '#0284C7' : shopObj.color;
+      const cardGrad = isWB ? 'linear-gradient(135deg, #0284C7 0%, #0EA5E9 100%)' : shopObj.grad;
+
+      const subBadge = prod.shop === 'supermarket'
+        ? getSuperSubCat(prod.subCat)
+        : prod.shop === 'herbalist'
+          ? (HERB_SUBCATS.find(h => h.key === prod.subCat) || HERB_SUBCATS[1])
+          : prod.shop === 'vegetables'
+            ? (VEG_SUBCATS.find(v => v.key === (prod.subCat || prod.subCategory)) || VEG_SUBCATS[0])
+            : null;
+
+      const vegSubKey = prod.shop === 'vegetables' ? normalizeVegSubCat(prod.subCat || prod.subCategory, prod.name) : '';
+      const isVegBunch = prod.shop === 'vegetables' && (vegSubKey === 'herbs_veg' || prod.unitType === 'bunch');
+
+      let priceLabel = '';
+      if (prod.shop === 'herbalist') {
+        priceLabel = hasPrice ? `${fmtDZD(prod.price)} / 1 كغ` : 'سعر الكيلو غير محدد';
+      } else if (prod.shop === 'vegetables') {
+        if (isVegBunch) {
+          priceLabel = `${fmtDZD(prod.price)} / 1 ربطة`;
+        } else {
+          priceLabel = `${fmtDZD(prod.price)} / 1 كغ`;
+        }
+      } else if (prod.shop === 'butcher' && prod.byWeight) {
+        priceLabel = `${fmtDZD(prod.price)} / 1 كغ`;
+      } else {
+        priceLabel = fmtDZD(prod.price);
+      }
+
+      let actionArea = '';
+      if (prod.shop === 'herbalist') {
+        const chips = [50, 100, 150, 200, 300, 500];
+        const gramsStr = qty > 0 ? fmtGrams(calcGrams(qty, prod.price)) : '';
+        actionArea = `
+          <div style="display:flex; flex-direction:column; gap:6px; border-top:1px solid #F1F5F9; padding-top:7px;">
+            <div class="h-scroll">
+              ${chips.map(v => `
+                <button type="button" onclick="upsertListFromCatalog('${prod.id}', ${v}, true)"
+                  class="chip ${qty === v ? 'active-amber' : ''}" style="padding:4px 8px; font-size:11px;">
+                  ${v} دج
+                </button>
+              `).join('')}
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+              <div style="display:flex; align-items:center; gap:4px; background:#FFFBEB; border:1px solid #FDE68A; border-radius:9px; padding:3px 7px;">
+                <span style="font-size:11px; font-weight:800; color:#92400E;">قيمة:</span>
+                <input type="number" min="0" step="any" value="${qty > 0 ? qty : ''}"
+                  onchange="upsertListFromCatalog('${prod.id}', this.value, true)"
+                  placeholder="100"
+                  style="width:62px; border:none; background:transparent; font-family:inherit; font-size:12px; font-weight:900; outline:none;" />
+                <span style="font-size:11px; font-weight:800; color:#92400E;">دج</span>
+              </div>
+              ${qty > 0 ? `
+                <div style="display:flex; align-items:center; gap:4px;">
+                  <span style="font-size:11px; font-weight:900; background:#FEF3C7; color:#92400E; padding:3px 8px; border-radius:999px;">
+                    ${fmtDZD(qty)} ${gramsStr ? `(${gramsStr})` : ''}
+                  </span>
+                  <button type="button" class="icon-btn btn-soft-coral" style="width:26px; height:26px; font-size:11px;"
+                    onclick="upsertListFromCatalog('${prod.id}', 0, true)">✕</button>
+                </div>
+              ` : `<span style="font-size:10.5px; color:var(--muted);">اختاري القيمة لإضافتها</span>`}
+            </div>
+          </div>
+        `;
+      } else if (prod.shop === 'vegetables') {
+        const lineCost = inList ? getItemLineCost(inList, sInfo.isVegManual) : 0;
+        if (isVegBunch) {
+          const bunches = [1, 2, 3, 4];
+          actionArea = `
+            <div style="display:flex; flex-direction:column; gap:6px; border-top:1px solid #F1F5F9; padding-top:7px;">
+              <div class="h-scroll">
+                ${bunches.map(b => `
+                  <button type="button" onclick="upsertListFromCatalog('${prod.id}', ${b}, true)"
+                    class="chip ${qty === b ? 'active-emerald' : ''}" style="padding:4px 8px; font-size:11px;">
+                    ${fmtBunchCount(b)}
+                  </button>
+                `).join('')}
+              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+                <div style="display:flex; align-items:center; gap:4px; background:#F0FDFA; border:1px solid #99F6E4; border-radius:9px; padding:3px 7px;">
+                  <span style="font-size:11px; font-weight:800; color:#0D9488;">العدد:</span>
+                  <input type="number" min="0" step="1" value="${qty > 0 ? qty : ''}"
+                    onchange="upsertListFromCatalog('${prod.id}', this.value, true)"
+                    placeholder="1"
+                    style="width:52px; border:none; background:transparent; font-family:inherit; font-size:12px; font-weight:900; outline:none;" />
+                  <span style="font-size:11px; font-weight:800; color:#0D9488;">ربطة</span>
+                </div>
+                ${qty > 0 ? `
+                  <div style="display:flex; align-items:center; gap:4px;">
+                    <span style="font-size:11px; font-weight:900; background:#DCFCE7; color:#166534; padding:3px 8px; border-radius:999px;">
+                      ${fmtBunchCount(qty)} ${!sInfo.isVegManual ? `(${fmtDZD(lineCost)})` : ''}
+                    </span>
+                    <button type="button" class="icon-btn btn-soft-coral" style="width:26px; height:26px; font-size:11px;"
+                      onclick="upsertListFromCatalog('${prod.id}', 0, true)">✕</button>
+                  </div>
+                ` : `
+                  <button type="button" class="btn btn-sm" style="background:${cardGrad}; color:#FFFFFF;"
+                    onclick="upsertListFromCatalog('${prod.id}', 1, false)">+ إضافة 1 ربطة</button>
+                `}
+              </div>
+            </div>
+          `;
+        } else {
+          const weights = vegSubKey === 'fruits' ? [0.5, 1, 1.5, 2] : [0.5, 1, 1.5, 2, 3];
+          actionArea = `
+            <div style="display:flex; flex-direction:column; gap:6px; border-top:1px solid #F1F5F9; padding-top:7px;">
+              <div class="h-scroll">
+                ${weights.map(w => `
+                  <button type="button" onclick="upsertListFromCatalog('${prod.id}', ${w}, true)"
+                    class="chip ${qty === w ? 'active-emerald' : ''}" style="padding:4px 8px; font-size:11px;">
+                    ${w} كغ
+                  </button>
+                `).join('')}
+              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+                <div style="display:flex; align-items:center; gap:4px; background:#ECFDF5; border:1px solid #A7F3D0; border-radius:9px; padding:3px 7px;">
+                  <span style="font-size:11px; font-weight:800; color:#059669;">وزن:</span>
+                  <input type="number" min="0" step="0.05" value="${qty > 0 ? qty : ''}"
+                    onchange="upsertListFromCatalog('${prod.id}', this.value, true)"
+                    placeholder="1"
+                    style="width:58px; border:none; background:transparent; font-family:inherit; font-size:12px; font-weight:900; outline:none;" />
+                  <span style="font-size:11px; font-weight:800; color:#059669;">كغ</span>
+                </div>
+                ${qty > 0 ? `
+                  <div style="display:flex; align-items:center; gap:4px;">
+                    <span style="font-size:11px; font-weight:900; background:#ECFDF5; color:#065F46; padding:3px 8px; border-radius:999px;">
+                      ${qty} كغ ${!sInfo.isVegManual ? `(${fmtDZD(lineCost)})` : ''}
+                    </span>
+                    <button type="button" class="icon-btn btn-soft-coral" style="width:26px; height:26px; font-size:11px;"
+                      onclick="upsertListFromCatalog('${prod.id}', 0, true)">✕</button>
+                  </div>
+                ` : `
+                  <button type="button" class="btn btn-sm" style="background:${cardGrad}; color:#FFFFFF;"
+                    onclick="upsertListFromCatalog('${prod.id}', 1, false)">+ إضافة 1 كغ</button>
+                `}
+              </div>
+            </div>
+          `;
+        }
+      } else if (prod.shop === 'butcher' && prod.byWeight) {
+        const wChips = prod.name.includes('لحم') ? [0.25, 0.5, 1, 1.5] : [0.5, 1, 1.5, 2, 2.5];
+        const lineCost = inList ? getItemLineCost(inList, false) : 0;
+        actionArea = `
+          <div style="display:flex; flex-direction:column; gap:6px; border-top:1px solid #F1F5F9; padding-top:7px;">
+            <div class="h-scroll">
+              ${wChips.map(w => `
+                <button type="button" onclick="upsertListFromCatalog('${prod.id}', ${w}, true)"
+                  class="chip ${qty === w ? 'active-purple' : ''}" style="padding:4px 8px; font-size:11px;">
+                  ${w} كغ
+                </button>
+              `).join('')}
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              ${qty > 0 ? `
+                <span style="font-size:11.5px; font-weight:900; color:${cardAccent};">
+                  في القائمة: ${qty} كغ (${fmtDZD(lineCost)})
+                </span>
+                <div class="stepper">
+                  <button type="button" class="step-btn" style="background:#FEE2E2; color:#DC2626;"
+                    onclick="upsertListFromCatalog('${prod.id}', -0.25, false)">-</button>
+                  <span class="step-val">${qty} كغ</span>
+                  <button type="button" class="step-btn" style="background:${cardAccent}; color:#FFFFFF;"
+                    onclick="upsertListFromCatalog('${prod.id}', 0.25, false)">+</button>
+                </div>
+              ` : `
+                <span style="font-size:11px; color:var(--muted);">اختاري الوزن أو أضيفي 1 كغ</span>
+                <button type="button" class="btn btn-sm" style="background:${cardGrad}; color:#FFFFFF;"
+                  onclick="upsertListFromCatalog('${prod.id}', 1, false)">+ إضافة للقائمة</button>
+              `}
+            </div>
+          </div>
+        `;
+      } else {
+        const lineCost = inList ? getItemLineCost(inList, false) : 0;
+        actionArea = `
+          <div style="display:flex; align-items:center; justify-content:space-between; border-top:1px solid #F1F5F9; padding-top:7px;">
+            ${qty > 0 ? `
+              <span style="font-size:12px; font-weight:900; color:${cardAccent};">
+                في القائمة: ${fmtDZD(lineCost)}
+              </span>
+              <div class="stepper">
+                <button type="button" class="step-btn" style="background:#FEE2E2; color:#DC2626;"
+                  onclick="upsertListFromCatalog('${prod.id}', -1, false)">-</button>
+                <span class="step-val">${qty}</span>
+                <button type="button" class="step-btn" style="background:${cardAccent}; color:#FFFFFF;"
+                  onclick="upsertListFromCatalog('${prod.id}', 1, false)">+</button>
+              </div>
+            ` : `
+              <span style="font-size:11px; color:var(--muted);">${isWB ? 'يُضاف في بداية القائمة لوحده' : 'غير مضاف للقائمة'}</span>
+              <button type="button" class="btn btn-sm" style="background:${cardGrad}; color:#FFFFFF;"
+                onclick="upsertListFromCatalog('${prod.id}', 1, false)">+ إضافة للقائمة</button>
+            `}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="card" style="${qty > 0 ? `border-color:${cardAccent};` : ''}">
+          <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px; margin-bottom:7px;">
+            <div>
+              <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-bottom:3px;">
+                <strong style="font-size:14px;">${esc(prod.name)}</strong>
+                ${subBadge ? `
+                  <span style="font-size:10px; font-weight:800; background:${subBadge.bg}; color:${subBadge.fg}; padding:2px 7px; border-radius:999px;">
+                    ${subBadge.icon} ${esc(subBadge.name)}
+                  </span>
+                ` : ''}
+                ${boughtCountForProd > 0 ? `
+                  <span style="font-size:10px; font-weight:800; background:#ECFDF5; color:#059669; padding:2px 7px; border-radius:999px;">
+                    ✓ مُشترى (${boughtCountForProd})
+                  </span>
+                ` : ''}
+              </div>
+              <span style="font-size:11px; font-weight:800; background:${isWB ? '#F0F9FF' : shopObj.bg}; color:${cardAccent}; padding:2px 8px; border-radius:7px;">
+                ${priceLabel}
+              </span>
+            </div>
+            <div style="display:flex; align-items:center; gap:4px;">
+              <button type="button" class="icon-btn btn-soft-amber" title="تعديل" onclick="openEditProdModal('${prod.id}')">✏️</button>
+              <button type="button" class="icon-btn btn-soft-coral" title="حذف" onclick="deleteProd('${prod.id}')">🗑️</button>
+            </div>
+          </div>
+          ${actionArea}
+        </div>
+      `;
+    }
+
+    function renderStoreTab() {
+      const sInfo = calcSummary();
+      const shopObj = SHOPS[ui.shop];
+
+      const shopSwitcher = `
+        <div class="grid-4">
+          ${Object.values(SHOPS).map(sh => {
+            const active = sh.key === ui.shop;
+            const cnt = sh.key === 'supermarket'
+              ? (sInfo.pendingGroups.supermarket.length + sInfo.pendingWaterBread.length)
+              : (sInfo.pendingGroups[sh.key].length + (sh.key === 'vegetables' && sInfo.isVegManual && sInfo.pendingGroups.vegetables.length === 0 ? 1 : 0));
+            return `
+              <button type="button" onclick="ui.shop='${sh.key}'; render();"
+                class="shop-card-btn ${active ? 'active' : ''}"
+                style="${active ? `background:${sh.grad};` : `border-color:${sh.border};`}">
+                ${cnt > 0 ? `<span class="shop-badge">${cnt}</span>` : ''}
+                <span style="font-size:19px;">${sh.icon}</span>
+                <span style="font-size:11px; font-weight:900;">${sh.name}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      let subFilterHtml = '';
+      if (ui.shop === 'supermarket') {
+        const superProds = state.catalog.filter(p => p.shop === 'supermarket');
+        subFilterHtml = `
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <div class="h-scroll">
+              <button type="button" onclick="ui.superSubFilter='all'; render();"
+                class="chip ${ui.superSubFilter === 'all' ? 'active-ink' : ''}">
+                الكل (${superProds.length})
+              </button>
+              ${state.subCategories.map(sc => {
+                const cnt = superProds.filter(p => (p.subCat || state.subCategories[0].key) === sc.key).length;
+                const activeCls = ui.superSubFilter === sc.key
+                  ? (sc.key === 'water_bread' ? 'active-sky' : 'active-coral')
+                  : '';
+                return `
+                  <button type="button" onclick="ui.superSubFilter='${sc.key}'; render();"
+                    class="chip ${activeCls}">
+                    ${sc.icon} ${esc(sc.name)} (${cnt})
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+              <button type="button" class="btn btn-soft-coral btn-sm" onclick="openAddSubCatModal()">+ صنف جديد</button>
+              <button type="button" class="btn btn-neutral btn-sm" onclick="openManageSubCatsModal()">⚙️ إدارة الأصناف</button>
+            </div>
+          </div>
+        `;
+      } else if (ui.shop === 'herbalist') {
+        const herbProds = state.catalog.filter(p => p.shop === 'herbalist');
+        subFilterHtml = `
+          <div class="h-scroll">
+            <button type="button" onclick="ui.herbSubFilter='all'; render();"
+              class="chip ${ui.herbSubFilter === 'all' ? 'active-ink' : ''}">
+              الكل (${herbProds.length})
+            </button>
+            ${HERB_SUBCATS.map(hs => {
+              const cnt = herbProds.filter(p => (p.subCat || 'spices') === hs.key).length;
+              return `
+                <button type="button" onclick="ui.herbSubFilter='${hs.key}'; render();"
+                  class="chip ${ui.herbSubFilter === hs.key ? 'active-amber' : ''}">
+                  ${hs.icon} ${hs.name} (${cnt})
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (ui.shop === 'vegetables') {
+        const vegProds = state.catalog.filter(p => p.shop === 'vegetables');
+        subFilterHtml = `
+          <div class="h-scroll">
+            <button type="button" onclick="ui.vegSubFilter='all'; render();"
+              class="chip ${ui.vegSubFilter === 'all' ? 'active-ink' : ''}">
+              الكل (${vegProds.length})
+            </button>
+            ${VEG_SUBCATS.map(vs => {
+              const cnt = vegProds.filter(p => normalizeVegSubCat(p.subCat || p.subCategory, p.name) === vs.key).length;
+              return `
+                <button type="button" onclick="ui.vegSubFilter='${vs.key}'; render();"
+                  class="chip ${ui.vegSubFilter === vs.key ? 'active-emerald' : ''}">
+                  ${vs.icon} ${vs.name} (${cnt})
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      // Collapsible optional lump-sum box for produce
+      const vegTotalBox = ui.shop === 'vegetables' ? `
+        <div class="card" style="background:linear-gradient(135deg, #ECFDF5 0%, #F0FDFA 100%); border:1px solid #A7F3D0; padding:9px 11px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; cursor:pointer;"
+            onclick="ui.vegManualOpen = !ui.vegManualOpen; render();">
+            <span style="font-size:11.5px; font-weight:900; color:#065F46;">
+              💵 مجموع الخضار الإجمالي اليدوي (دج) ${sInfo.isVegManual ? `— مُفعّل: ${fmtDZD(sInfo.vegManualTotal)}` : '(اختياري)'}
+            </span>
+            <span style="font-size:11px; font-weight:900; color:#059669;">${ui.vegManualOpen || sInfo.isVegManual ? '▲' : '▼'}</span>
+          </div>
+          ${(ui.vegManualOpen || sInfo.isVegManual) ? `
+            <div style="display:flex; align-items:center; gap:6px; margin-top:7px;">
+              <input type="number" id="vegTotalInput" class="input-el" style="background:#FFFFFF; border-color:#34D399; padding:6px 9px; font-size:12.5px;"
+                min="0" step="any" value="${sInfo.vegManualTotal > 0 ? sInfo.vegManualTotal : ''}"
+                oninput="onVegManualLive(this.value)" onchange="onVegManualCommit(this.value)"
+                placeholder="اكتبي المجموع اليدوي لتجاوز الحساب التلقائي..." />
+              ${sInfo.isVegManual ? `<button type="button" class="btn btn-soft-coral btn-sm" onclick="clearVegManual()">مسح</button>` : ''}
+            </div>
+          ` : ''}
+        </div>
+      ` : '';
+
+      let items = state.catalog.filter(p => p.shop === ui.shop);
+      if (ui.shop === 'supermarket' && ui.superSubFilter !== 'all') {
+        const defSub = state.subCategories[0].key;
+        items = items.filter(p => (p.subCat || defSub) === ui.superSubFilter);
+      }
+      if (ui.shop === 'herbalist' && ui.herbSubFilter !== 'all') {
+        items = items.filter(p => (p.subCat || 'spices') === ui.herbSubFilter);
+      }
+      if (ui.shop === 'vegetables' && ui.vegSubFilter !== 'all') {
+        items = items.filter(p => normalizeVegSubCat(p.subCat || p.subCategory, p.name) === ui.vegSubFilter);
+      }
+      if (ui.search.trim()) {
+        const q = ui.search.trim().toLowerCase();
+        items = items.filter(p => p.name.toLowerCase().includes(q));
+      }
+
+      let productsHtml = '';
+      if (items.length === 0) {
+        productsHtml = `
+          <div class="card" style="text-align:center; padding:22px 14px;">
+            <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">لا توجد منتجات مطابقة</p>
+            <button type="button" class="btn" style="background:${shopObj.grad}; color:#FFFFFF;" onclick="openAddProdModal()">
+              + منتج جديد
+            </button>
+          </div>
+        `;
+      } else if (ui.shop === 'supermarket' && ui.superSubFilter === 'all') {
+        const defSub = state.subCategories[0].key;
+        productsHtml = state.subCategories.map(sc => {
+          const grp = items.filter(p => (p.subCat || defSub) === sc.key);
+          if (grp.length === 0) return '';
+          return `
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <div style="background:${sc.bg}; color:${sc.fg}; padding:6px 11px; border-radius:11px; font-size:12px; font-weight:900;">
+                ${sc.icon} ${esc(sc.name)} (${grp.length})
+              </div>
+              ${grp.map(p => renderProductCard(p, sInfo, shopObj)).join('')}
+            </div>
+          `;
+        }).join('');
+      } else if (ui.shop === 'herbalist' && ui.herbSubFilter === 'all') {
+        productsHtml = HERB_SUBCATS.map(hs => {
+          const grp = items.filter(p => (p.subCat || 'spices') === hs.key);
+          if (grp.length === 0) return '';
+          return `
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <div style="background:${hs.bg}; color:${hs.fg}; padding:6px 11px; border-radius:11px; font-size:12px; font-weight:900;">
+                ${hs.icon} ${hs.name} (${grp.length})
+              </div>
+              ${grp.map(p => renderProductCard(p, sInfo, shopObj)).join('')}
+            </div>
+          `;
+        }).join('');
+      } else if (ui.shop === 'vegetables' && ui.vegSubFilter === 'all') {
+        productsHtml = VEG_SUBCATS.map(vs => {
+          const grp = items.filter(p => normalizeVegSubCat(p.subCat || p.subCategory, p.name) === vs.key);
+          if (grp.length === 0) return '';
+          return `
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <div style="background:${vs.bg}; color:${vs.fg}; padding:6px 11px; border-radius:11px; font-size:12px; font-weight:900;">
+                ${vs.icon} ${vs.name} (${vs.unitType === 'bunch' ? 'بالربطة' : 'بالكيلو'}) (${grp.length})
+              </div>
+              ${grp.map(p => renderProductCard(p, sInfo, shopObj)).join('')}
+            </div>
+          `;
+        }).join('');
+      } else {
+        productsHtml = items.map(p => renderProductCard(p, sInfo, shopObj)).join('');
+      }
+
+      return `
+        ${shopSwitcher}
+        ${subFilterHtml}
+        ${vegTotalBox}
+        <div style="display:flex; align-items:center; gap:6px;">
+          <input type="text" class="input-el" style="flex:1;" value="${escAttr(ui.search)}"
+            oninput="ui.search=this.value; render();" placeholder="🔍 ابحثي في ${shopObj.name}..." />
+          <button type="button" class="btn" style="background:${shopObj.grad}; color:#FFFFFF; flex-shrink:0;" onclick="openAddProdModal()">
+            + منتج جديد
+          </button>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:9px;">
+          ${productsHtml}
+        </div>
+      `;
+    }
+
+    function onVegManualLive(val) {
+      state.vegManualTotal = Math.max(0, parseFloat(val) || 0);
+      sync();
+      updateHeaderBar(false);
+    }
+
+    function onVegManualCommit(val) {
+      state.vegManualTotal = Math.max(0, parseFloat(val) || 0);
+      sync();
+      render();
+      toast(`🥬 الباقي من الشهرية: ${fmtDZD(calcSummary().remaining)}`);
+    }
+
+    function clearVegManual() {
+      state.vegManualTotal = 0;
+      ui.vegManualOpen = false;
+      sync();
+      render();
+      toast('تم مسح المجموع اليدوي والعودة للحساب التلقائي');
+    }
+
+    // =========================================================================
+    // 5. TAB 2: SHOPPING LIST (الماء والخبز في البداية لوحدهم + فرز المؤشّر عليه)
+    // =========================================================================
+    function renderSummaryTab() {
+      const s = calcSummary();
+
+      const quickAddForm = `
+        <form onsubmit="submitQuickExtra(event)" class="card" style="background:linear-gradient(135deg, #F5F3FF 0%, #FFF1F2 100%); border-color:#DDD6FE; display:flex; flex-direction:column; gap:8px;">
+          <strong style="font-size:12.5px; color:var(--purple);">⚡ إضافة غرض سريع للقائمة</strong>
+          <div style="display:grid; grid-template-columns:1.3fr 0.95fr 1.05fr; gap:6px;">
+            <input type="text" id="qExtraName" class="input-el" style="background:#FFFFFF; padding:7px 8px; font-size:12px;" required placeholder="اسم الغرض..." />
+            <input type="number" id="qExtraPrice" class="input-el" style="background:#FFFFFF; padding:7px 8px; font-size:12px;" min="0" step="any" required placeholder="السعر دج" />
+            <select id="qExtraShop" class="input-el" style="background:#FFFFFF; padding:7px 5px; font-size:11px;">
+              <option value="water_bread">💧 الماء والخبز</option>
+              <option value="supermarket">🛍️ السوبيرات</option>
+              <option value="vegetables">🥬 الخضار</option>
+              <option value="herbalist">🌿 العشاب</option>
+              <option value="butcher">🥩 الجزار</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-purple btn-sm btn-full">+ إضافة فورية وخصم من الباقي</button>
+        </form>
+      `;
+
+      if (!s.hasItems) {
+        return `
+          ${quickAddForm}
+          <div class="card" style="text-align:center; padding:24px 14px;">
+            <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">
+              القائمة فارغة حالياً. أضيفي الأغراض من قسم <strong>🛒 المستلزمات</strong> أو من الخانة أعلاه.
+            </p>
+            <button type="button" class="btn btn-coral" onclick="setTab('store')">الذهاب إلى المستلزمات 🛒</button>
+          </div>
+        `;
+      }
+
+      const renderRow = (it, sh) => {
+        let subDesc = '';
+        let rightCost = fmtDZD(it.lineCost);
+        let step = 1;
+        let qtyLbl = `${it.qty}`;
+
+        if (sh.key === 'herbalist') {
+          const g = fmtGrams(it.approxGrams);
+          subDesc = `بقيمة ${fmtDZD(it.lineCost)} ${g ? `(${g})` : ''}`;
+          step = 50;
+          qtyLbl = `${it.qty} دج`;
+        } else if (sh.key === 'vegetables') {
+          const vSub = normalizeVegSubCat(it.subCat || it.subCategory, it.name);
+          const isBunch = vSub === 'herbs_veg' || it.unitType === 'bunch';
+          if (isBunch) {
+            const bText = fmtBunchCount(it.qty);
+            if (s.isVegManual) {
+              subDesc = `${bText} (ضمن المجموع اليدوي)`;
+              rightCost = bText;
+            } else {
+              subDesc = `${bText} × ${fmtDZD(it.unitPrice)} / ربطة`;
+            }
+            step = 1;
+            qtyLbl = bText;
+          } else {
+            if (s.isVegManual) {
+              subDesc = `${it.qty} كغ (ضمن المجموع اليدوي)`;
+              rightCost = `${it.qty} كغ`;
+            } else {
+              subDesc = `${it.qty} كغ × ${fmtDZD(it.unitPrice)} / كغ`;
+            }
+            step = 0.5;
+            qtyLbl = `${it.qty} كغ`;
+          }
+        } else if (sh.key === 'butcher' && it.byWeight) {
+          subDesc = `${it.qty} كغ × ${fmtDZD(it.unitPrice)} / كغ`;
+          step = 0.25;
+          qtyLbl = `${it.qty} كغ`;
+        } else {
+          subDesc = `${it.qty} × ${fmtDZD(it.unitPrice)}`;
+        }
+
+        const controlsHtml = it.bought ? `
+          <div style="display:flex; align-items:center; justify-content:space-between; padding-right:32px;">
+            <button type="button" class="btn btn-soft-amber btn-sm" style="padding:4px 9px; font-size:11px;"
+              onclick="toggleBought('${it.id}')">↩️ إرجاع للقائمة</button>
+            <button type="button" class="icon-btn btn-soft-coral" style="width:27px; height:27px; font-size:12px;"
+              onclick="removeListItem('${it.id}')">🗑️</button>
+          </div>
+        ` : `
+          <div style="display:flex; align-items:center; justify-content:space-between; padding-right:32px;">
+            <div class="stepper" style="padding:1px;">
+              <button type="button" class="step-btn" style="min-width:25px; height:25px; background:#FEE2E2; color:#DC2626;"
+                onclick="stepListItem('${it.id}', -${step})">-</button>
+              <span class="step-val" style="font-size:11px;">${qtyLbl}</span>
+              <button type="button" class="step-btn" style="min-width:25px; height:25px; background:${sh.bg}; color:${sh.color};"
+                onclick="stepListItem('${it.id}', ${step})">+</button>
+            </div>
+            <button type="button" class="icon-btn btn-soft-coral" style="width:27px; height:27px; font-size:12px;"
+              onclick="removeListItem('${it.id}')">🗑️</button>
+          </div>
+        `;
+
+        return `
+          <div class="${it.bought ? 'row-done' : ''}" style="padding:9px 4px; border-bottom:1px solid #F1F5F9; border-radius:10px; display:flex; flex-direction:column; gap:6px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <button type="button" class="chk-box ${it.bought ? 'done' : ''}" title="${it.bought ? 'إلغاء التأشير' : 'تأشير كمُشترى'}" onclick="toggleBought('${it.id}')">
+                ${it.bought ? '✓' : ''}
+              </button>
+              <div style="flex:1; min-width:0; cursor:pointer;" onclick="toggleBought('${it.id}')">
+                <strong class="item-name" style="font-size:13px; display:block;">${esc(it.name)}</strong>
+                <span style="font-size:11px; color:var(--muted);">${subDesc}</span>
+              </div>
+              <strong style="font-size:12.5px; color:${it.bought ? '#059669' : sh.color};">${rightCost}</strong>
+            </div>
+            ${controlsHtml}
+          </div>
+        `;
+      };
+
+      const renderGroupedSection = (wbList, groupsObj, totalsObj, isBoughtSection) => {
+        let html = '';
+
+        // 1. WATER & BREAD PINNED AT THE VERY TOP
+        if (wbList.length > 0) {
+          const wbTotal = wbList.reduce((acc, it) => acc + it.lineCost, 0);
+          html += `
+            <div class="card" style="padding:0; overflow:hidden; border-color:${isBoughtSection ? '#A7F3D0' : WATER_BREAD_CARD.border};">
+              <div style="background:${isBoughtSection ? 'linear-gradient(135deg, #059669 0%, #0D9488 100%)' : WATER_BREAD_CARD.grad}; color:#FFFFFF; padding:9px 12px; display:flex; align-items:center; justify-content:space-between;">
+                <strong style="font-size:13px;">${WATER_BREAD_CARD.icon} ${WATER_BREAD_CARD.name} ${isBoughtSection ? '(✓)' : ''}</strong>
+                <span style="background:rgba(255,255,255,0.22); padding:2px 9px; border-radius:999px; font-size:12px; font-weight:900;">
+                  ${fmtDZD(wbTotal)}
+                </span>
+              </div>
+              <div style="padding:4px 12px 9px;">
+                ${wbList.map(x => renderRow(x, WATER_BREAD_CARD)).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        // 2. REMAINING SHOPS (Supermarket, Vegetables, Herbalist, Butcher)
+        html += Object.values(SHOPS).map(sh => {
+          const list = groupsObj[sh.key];
+          const showVegCard = !isBoughtSection && sh.key === 'vegetables' && s.isVegManual;
+          if (list.length === 0 && !showVegCard) return '';
+
+          let bodyHtml = '';
+          if (sh.key === 'supermarket') {
+            const otherSubs = state.subCategories.filter(sc => sc.key !== 'water_bread');
+            const fallbackSubKey = otherSubs[0] ? otherSubs[0].key : 'legumes';
+            bodyHtml = otherSubs.map(sc => {
+              const subList = list.filter(x => (x.subCat || fallbackSubKey) === sc.key);
+              if (subList.length === 0) return '';
+              return `
+                <div style="padding-top:6px;">
+                  <span style="display:inline-block; font-size:10.5px; font-weight:800; background:${sc.bg}; color:${sc.fg}; padding:2px 8px; border-radius:999px;">
+                    ${sc.icon} ${esc(sc.name)}
+                  </span>
+                  ${subList.map(x => renderRow(x, sh)).join('')}
+                </div>
+              `;
+            }).join('');
+          } else if (sh.key === 'vegetables') {
+            bodyHtml = VEG_SUBCATS.map(vs => {
+              const subList = list.filter(x => normalizeVegSubCat(x.subCat || x.subCategory, x.name) === vs.key);
+              if (subList.length === 0) return '';
+              return `
+                <div style="padding-top:6px;">
+                  <span style="display:inline-block; font-size:10.5px; font-weight:800; background:${vs.bg}; color:${vs.fg}; padding:2px 8px; border-radius:999px;">
+                    ${vs.icon} ${vs.name}
+                  </span>
+                  ${subList.map(x => renderRow(x, sh)).join('')}
+                </div>
+              `;
+            }).join('');
+          } else if (sh.key === 'herbalist') {
+            bodyHtml = HERB_SUBCATS.map(hs => {
+              const subList = list.filter(x => (x.subCat || 'spices') === hs.key);
+              if (subList.length === 0) return '';
+              return `
+                <div style="padding-top:6px;">
+                  <span style="display:inline-block; font-size:10.5px; font-weight:800; background:${hs.bg}; color:${hs.fg}; padding:2px 8px; border-radius:999px;">
+                    ${hs.icon} ${hs.name}
+                  </span>
+                  ${subList.map(x => renderRow(x, sh)).join('')}
+                </div>
+              `;
+            }).join('');
+          } else {
+            bodyHtml = list.map(x => renderRow(x, sh)).join('');
+          }
+
+          const vegBoxInSummary = (!isBoughtSection && sh.key === 'vegetables' && (ui.vegManualOpen || s.isVegManual)) ? `
+            <div style="background:#ECFDF5; border:1px solid #A7F3D0; border-radius:11px; padding:7px 9px; margin-top:7px; display:flex; flex-direction:column; gap:5px;">
+              <div style="display:flex; align-items:center; justify-content:space-between;">
+                <label for="vegSummaryInput" style="font-size:11px; font-weight:900; color:#065F46;">💵 مجموع الخضار الإجمالي اليدوي (دج):</label>
+                ${s.isVegManual ? `<button type="button" onclick="clearVegManual()" style="border:none; background:transparent; color:#E11D48; font-size:11px; font-weight:800; cursor:pointer;">مسح</button>` : ''}
+              </div>
+              <input type="number" id="vegSummaryInput" class="input-el" style="background:#FFFFFF; padding:6px 8px; font-size:12.5px;"
+                min="0" step="any" value="${s.vegManualTotal > 0 ? s.vegManualTotal : ''}"
+                oninput="onVegManualLive(this.value)" onchange="onVegManualCommit(this.value)"
+                placeholder="أدخلي مجموع الخضار اليدوي..." />
+            </div>
+          ` : '';
+
+          const sectionTotal = isBoughtSection
+            ? list.reduce((acc, it) => acc + it.lineCost, 0)
+            : totalsObj[sh.key];
+
+          return `
+            <div class="card" style="padding:0; overflow:hidden; border-color:${isBoughtSection ? '#A7F3D0' : sh.border};">
+              <div style="background:${isBoughtSection ? 'linear-gradient(135deg, #059669 0%, #0D9488 100%)' : sh.grad}; color:#FFFFFF; padding:9px 12px; display:flex; align-items:center; justify-content:space-between;">
+                <strong style="font-size:13px;">${sh.icon} ${sh.name} ${isBoughtSection ? '(✓)' : ''}</strong>
+                <span style="background:rgba(255,255,255,0.22); padding:2px 9px; border-radius:999px; font-size:12px; font-weight:900;">
+                  ${fmtDZD(sectionTotal)}
+                </span>
+              </div>
+              <div style="padding:4px 12px 9px;">
+                ${vegBoxInSummary}
+                ${bodyHtml}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return html;
+      };
+
+      const pendingSectionHtml = s.hasPendingItems ? `
+        <div class="section-banner-pending">
+          <span>🛒 المشتريات المتبقية للشراء (${s.pendingCount})</span>
+          <span>${fmtDZD(s.pendingTotal)}</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          ${renderGroupedSection(s.pendingWaterBread, s.pendingGroups, s.pendingShopTotals, false)}
+        </div>
+      ` : `
+        <div class="card" style="text-align:center; padding:14px; background:#ECFDF5; border-color:#A7F3D0; color:#065F46; font-size:12.5px; font-weight:800;">
+          🎉 تم شراء جميع الأغراض الموجودة في القائمة!
+        </div>
+      `;
+
+      const boughtSectionHtml = s.boughtCount > 0 ? `
+        <div class="section-banner-done">
+          <span>✅ تم شراؤه (${s.boughtCount})</span>
+          <span>${fmtDZD(s.spent - s.pendingTotal)}</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          ${renderGroupedSection(s.boughtWaterBread, s.boughtGroups, s.divisionSpent, true)}
+        </div>
+      ` : '';
+
+      return `
+        ${quickAddForm}
+        ${s.hasPendingItems ? `
+          <button type="button" class="btn btn-amber btn-full" style="padding:12px; font-size:13.5px;" onclick="generateReceiptImage()">
+            📸 حفظ المشتريات المتبقية كصورة (${s.pendingCount})
+          </button>
+        ` : ''}
+        <div style="display:flex; align-items:center; justify-content:space-between; padding:0 2px;">
+          <span style="font-size:11.5px; font-weight:800; color:var(--muted);">المتبقي: ${s.pendingCount} • المُشترى: ${s.boughtCount}</span>
+          <button type="button" onclick="clearAllShoppingList()" style="border:none; background:transparent; color:var(--coral-dark); font-family:inherit; font-size:11px; font-weight:800; cursor:pointer;">
+            🗑️ تفريغ القائمة بالكامل
+          </button>
+        </div>
+        ${pendingSectionHtml}
+        ${boughtSectionHtml}
+      `;
+    }
+
+    function submitQuickExtra(e) {
+      e.preventDefault();
+      const name = document.getElementById('qExtraName').value.trim();
+      const price = parseFloat(document.getElementById('qExtraPrice').value);
+      const selVal = document.getElementById('qExtraShop').value;
+      if (!name || isNaN(price) || price < 0) return;
+
+      const isWB = selVal === 'water_bread';
+      const shop = isWB ? 'supermarket' : selVal;
+      const otherSub = state.subCategories.find(sc => sc.key !== 'water_bread')?.key || 'legumes';
+
+      state.shoppingList.unshift({
+        id: uid('li'),
+        prodId: null,
+        shop,
+        subCat: isWB ? 'water_bread' : (shop === 'supermarket' ? otherSub : (shop === 'vegetables' ? 'veg' : null)),
+        unitType: shop === 'vegetables' ? 'weight' : null,
+        byWeight: false,
+        name,
+        unitPrice: price,
+        qty: 1,
+        bought: false
+      });
+      sync();
+      render();
+      toast(`⚡ تمت إضافة "${name}" — الباقي: ${fmtDZD(calcSummary().remaining)}`);
+    }
+
+    function clearAllShoppingList() {
+      state.shoppingList = [];
+      state.vegManualTotal = 0;
+      sync();
+      render();
+      toast('✅ تم تفريغ القائمة واسترجاع الشهرية');
+    }
+
+    // =========================================================================
+    // 6. TAB 3: CATEGORY BUDGET DIVISION (📊 التقسيم)
+    // =========================================================================
+    const DIVISION_CATS = [
+      { key: 'supermarket', title: '1_ السوبيرات', icon: '🛍️', accent: '#E11D48', bg: '#FFF1F2', border: '#FECDD3' },
+      { key: 'vegetables', title: '2_ الخضار', icon: '🥬', accent: '#059669', bg: '#ECFDF5', border: '#A7F3D0' },
+      { key: 'herbalist', title: '3_ العشاب', icon: '🌿', accent: '#D97706', bg: '#FFFBEB', border: '#FDE68A' },
+      { key: 'butcher', title: '4_ الجزار', icon: '🥩', accent: '#7C3AED', bg: '#F5F3FF', border: '#DDD6FE' },
+      { key: 'water_bread', title: '5_ الماء و الخبز', icon: '💧', accent: '#0284C7', bg: '#F0F9FF', border: '#BAE6FD' }
+    ];
+
+    function renderDivisionTab() {
+      const s = calcSummary();
+      const allocs = state.allocations || makeDefaultAllocations();
+      const totalAllocated = DIVISION_CATS.reduce((acc, c) => acc + (Number(allocs[c.key]) || 0), 0);
+      const unallocated = s.budget - totalAllocated;
+
+      const topOverview = `
+        <div class="card" style="background:linear-gradient(135deg, #FFF8F1 0%, #FFF1F2 100%); border:1.5px solid #FECDD3; display:flex; flex-direction:column; gap:8px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <strong style="font-size:13px; color:var(--ink);">📊 ملخص تقسيم الشهرية</strong>
+            <span style="font-size:11px; font-weight:800; color:var(--muted);">الحسابات الكلية لكل قسم</span>
+          </div>
+          <div class="grid-3">
+            <div style="background:#FFFFFF; border:1px solid #DDD6FE; border-radius:11px; padding:7px 5px; text-align:center;">
+              <span style="font-size:10px; font-weight:800; color:var(--purple); display:block;">الشهرية</span>
+              <strong id="divTopBudget" style="font-size:12px;">${fmtDZD(s.budget)}</strong>
+            </div>
+            <div style="background:#FFFFFF; border:1px solid #FDE68A; border-radius:11px; padding:7px 5px; text-align:center;">
+              <span style="font-size:10px; font-weight:800; color:var(--amber-dark); display:block;">مجموع التقسيم</span>
+              <strong id="divTopAllocated" style="font-size:12px;">${fmtDZD(totalAllocated)}</strong>
+            </div>
+            <div style="background:#FFFFFF; border:1px solid ${unallocated < 0 ? '#FECACA' : '#BBF7D0'}; border-radius:11px; padding:7px 5px; text-align:center;">
+              <span id="divTopUnallocLbl" style="font-size:10px; font-weight:800; color:${unallocated < 0 ? 'var(--red-spent)' : 'var(--emerald-dark)'}; display:block;">
+                ${unallocated < 0 ? 'تجاوز التقسيم' : 'غير مقسم'}
+              </span>
+              <strong id="divTopUnallocVal" style="font-size:12px; color:${unallocated < 0 ? 'var(--red-spent)' : 'var(--emerald-dark)'};">
+                ${fmtDZD(unallocated)}
+              </strong>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const cardsHtml = DIVISION_CATS.map(cat => {
+        const allocated = Math.max(0, Number(allocs[cat.key]) || 0);
+        const spent = s.divisionSpent[cat.key] || 0;
+        const rem = allocated - spent;
+        const pct = allocated > 0 ? Math.min(100, Math.round((spent / allocated) * 100)) : (spent > 0 ? 100 : 0);
+        const isOver = rem < 0;
+
+        return `
+          <div class="div-card" style="border-color:${cat.border};">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <div style="display:flex; align-items:center; gap:7px;">
+                <span style="width:34px; height:34px; border-radius:11px; background:${cat.bg}; color:${cat.accent}; display:inline-flex; align-items:center; justify-content:center; font-size:18px;">
+                  ${cat.icon}
+                </span>
+                <strong style="font-size:14.5px; color:var(--ink);">${cat.title}</strong>
+              </div>
+              <span id="divPct_${cat.key}" style="font-size:11px; font-weight:900; background:${cat.bg}; color:${cat.accent}; padding:3px 9px; border-radius:999px;">
+                ${allocated > 0 ? `${pct}%` : 'غير محدد'}
+              </span>
+            </div>
+
+            <div class="field-group">
+              <label for="allocInp_${cat.key}" class="field-lbl">المبلغ المخصص للاستهلاك (دج):</label>
+              <input type="number" id="allocInp_${cat.key}" class="input-el"
+                style="background:${cat.bg}; border-color:${cat.border}; font-size:14px; font-weight:900;"
+                min="0" step="any" value="${allocated > 0 ? allocated : ''}"
+                oninput="onDivisionAllocInput('${cat.key}', this.value)"
+                onchange="onDivisionAllocCommit('${cat.key}', this.value)"
+                placeholder="اكتبي المبلغ المخصص لهذا القسم..." />
+            </div>
+
+            <div class="div-stat-grid">
+              <div class="div-stat-box div-spent-box">
+                <span style="font-size:11px; font-weight:800; color:#991B1B;">المصروف</span>
+                <span id="divSpent_${cat.key}" class="div-spent-val">${fmtDZD(spent)}</span>
+              </div>
+              <div class="div-stat-box div-rem-box" id="divRemBox_${cat.key}" style="${isOver ? 'background:#FEF2F2; border-color:#FECACA;' : ''}">
+                <span id="divRemLbl_${cat.key}" style="font-size:11px; font-weight:800; color:${isOver ? '#991B1B' : '#166534'};">
+                  ${isOver ? '⚠️ تجاوز المخصص' : 'الباقي'}
+                </span>
+                <span id="divRemVal_${cat.key}" class="${isOver ? 'div-rem-val-over' : 'div-rem-val-ok'}">
+                  ${fmtDZD(rem)}
+                </span>
+              </div>
+            </div>
+
+            <div class="progress-track">
+              <div id="divBar_${cat.key}" class="progress-fill"
+                style="width:${pct}%; background:${isOver ? 'var(--red-spent)' : 'var(--emerald-dark)'};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        ${topOverview}
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          ${cardsHtml}
+        </div>
+      `;
+    }
+
+    function onDivisionAllocInput(catKey, val) {
+      if (!state.allocations) state.allocations = makeDefaultAllocations();
+      state.allocations[catKey] = Math.max(0, parseFloat(val) || 0);
+      sync();
+      updateDivisionLiveUI();
+    }
+
+    function onDivisionAllocCommit(catKey, val) {
+      if (!state.allocations) state.allocations = makeDefaultAllocations();
+      state.allocations[catKey] = Math.max(0, parseFloat(val) || 0);
+      sync();
+      updateDivisionLiveUI();
+      toast('✅ تم حفظ ميزانية القسم');
+    }
+
+    function updateDivisionLiveUI() {
+      const s = calcSummary();
+      const allocs = state.allocations || makeDefaultAllocations();
+      const totalAllocated = DIVISION_CATS.reduce((acc, c) => acc + (Number(allocs[c.key]) || 0), 0);
+      const unallocated = s.budget - totalAllocated;
+
+      const topB = document.getElementById('divTopBudget');
+      const topA = document.getElementById('divTopAllocated');
+      const topULbl = document.getElementById('divTopUnallocLbl');
+      const topUVal = document.getElementById('divTopUnallocVal');
+
+      if (topB) topB.textContent = fmtDZD(s.budget);
+      if (topA) topA.textContent = fmtDZD(totalAllocated);
+      if (topULbl && topUVal) {
+        topULbl.textContent = unallocated < 0 ? 'تجاوز التقسيم' : 'غير مقسم';
+        topULbl.style.color = unallocated < 0 ? 'var(--red-spent)' : 'var(--emerald-dark)';
+        topUVal.textContent = fmtDZD(unallocated);
+        topUVal.style.color = unallocated < 0 ? 'var(--red-spent)' : 'var(--emerald-dark)';
+      }
+
+      DIVISION_CATS.forEach(cat => {
+        const allocated = Math.max(0, Number(allocs[cat.key]) || 0);
+        const spent = s.divisionSpent[cat.key] || 0;
+        const rem = allocated - spent;
+        const pct = allocated > 0 ? Math.min(100, Math.round((spent / allocated) * 100)) : (spent > 0 ? 100 : 0);
+        const isOver = rem < 0;
+
+        const pctEl = document.getElementById(`divPct_${cat.key}`);
+        const spentEl = document.getElementById(`divSpent_${cat.key}`);
+        const remBoxEl = document.getElementById(`divRemBox_${cat.key}`);
+        const remLblEl = document.getElementById(`divRemLbl_${cat.key}`);
+        const remValEl = document.getElementById(`divRemVal_${cat.key}`);
+        const barEl = document.getElementById(`divBar_${cat.key}`);
+
+        if (pctEl) pctEl.textContent = allocated > 0 ? `${pct}%` : 'غير محدد';
+        if (spentEl) spentEl.textContent = fmtDZD(spent);
+        if (remBoxEl) {
+          remBoxEl.style.background = isOver ? '#FEF2F2' : '#F0FDF4';
+          remBoxEl.style.borderColor = isOver ? '#FECACA' : '#BBF7D0';
+        }
+        if (remLblEl) {
+          remLblEl.textContent = isOver ? '⚠️ تجاوز المخصص' : 'الباقي';
+          remLblEl.style.color = isOver ? '#991B1B' : '#166534';
+        }
+        if (remValEl) {
+          remValEl.textContent = fmtDZD(rem);
+          remValEl.className = isOver ? 'div-rem-val-over' : 'div-rem-val-ok';
+        }
+        if (barEl) {
+          barEl.style.width = `${pct}%`;
+          barEl.style.background = isOver ? 'var(--red-spent)' : 'var(--emerald-dark)';
+        }
+      });
+    }
+
+    // =========================================================================
+    // 7. TAB 4: WEEKLY MEAL PLANNER (المنيو)
+    // =========================================================================
+    const SAVED_WEEK_MENU = [
+      { dayName: 'السبت', lunch: 'حمص/لوبيا', dinner: 'بيض' },
+      { dayName: 'الأحد', lunch: 'تقليدي/مقروني', dinner: 'بيض' },
+      { dayName: 'الاثنين', lunch: 'حريرة على يومين', dinner: 'بيتزا كاري/محشية' },
+      { dayName: 'الثلاثاء', lunch: 'باذنجان', dinner: 'مملحات + خبز شباتي' },
+      { dayName: 'الأربعاء', lunch: 'شربة فريك على يومين', dinner: 'كسرة محشية/محاجب' },
+      { dayName: 'الخميس', lunch: 'روز', dinner: 'شباتي' },
+      { dayName: 'الجمعة', lunch: 'عدس', dinner: 'كسرة أو خبز دار' }
+    ];
+
+    function applySavedMenuToWeek() {
+      if (ui.weekIdx >= state.weeks.length) ui.weekIdx = 0;
+      state.weeks[ui.weekIdx].days = SAVED_WEEK_MENU.map(d => ({ ...d }));
+      sync();
+      render();
+      toast('📥 تم تعبئة منيو الأسبوع المحفوظ');
+    }
+
+    function generateMenuImage() {
+      if (ui.weekIdx >= state.weeks.length) ui.weekIdx = 0;
+      const wk = state.weeks[ui.weekIdx];
+      const canvas = document.getElementById('exportCanvas');
+      const ctx = canvas.getContext('2d');
+      const scale = 2;
+      const W = 440;
+      const H = 430;
+      canvas.width = W * scale;
+      canvas.height = H * scale;
+      ctx.scale(scale, scale);
+
+      ctx.fillStyle = '#FFF8F1';
+      ctx.fillRect(0, 0, W, H);
+
+      const grad = ctx.createLinearGradient(14, 14, W - 14, 82);
+      grad.addColorStop(0, '#E11D48');
+      grad.addColorStop(1, '#F59E0B');
+      ctx.fillStyle = grad;
+      roundRect(ctx, 14, 14, W - 28, 66, 15, true, false);
+
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 19px system-ui, Tahoma, Arial, sans-serif';
+      ctx.fillText(`🍽️ منيو ${wk.title || 'الأسبوع'}`, W - 26, 44);
+      ctx.font = '600 12px system-ui, Tahoma, Arial, sans-serif';
+      ctx.fillStyle = '#FFF1F2';
+      ctx.fillText(`${state.monthName}${wk.startDate ? ` • ${wk.startDate}` : ''}`, W - 26, 66);
+
+      const x0 = 14, y0 = 92, tblW = W - 28;
+      const colDay = 92, colMeal = (tblW - colDay) / 2;
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.strokeStyle = '#F1E4D8';
+      ctx.lineWidth = 1.5;
+      roundRect(ctx, x0, y0, tblW, 322, 14, true, true);
+
+      // Header row
+      ctx.fillStyle = '#FFF1F2';
+      ctx.fillRect(x0 + 1, y0 + 1, tblW - 2, 34);
+      ctx.textAlign = 'center';
+      ctx.font = 'bold 13px system-ui, Tahoma, Arial, sans-serif';
+      ctx.fillStyle = '#E11D48';
+      ctx.fillText('اليوم', x0 + tblW - colDay / 2, y0 + 23);
+      ctx.fillStyle = '#B45309';
+      ctx.fillText('☀️ الغداء', x0 + tblW - colDay - colMeal / 2, y0 + 23);
+      ctx.fillStyle = '#6D28D9';
+      ctx.fillText('🌙 العشاء', x0 + colMeal / 2, y0 + 23);
+
+      wk.days.forEach((d, i) => {
+        const ry = y0 + 35 + i * 41;
+        if (i % 2 === 1) {
+          ctx.fillStyle = '#FFFDFB';
+          ctx.fillRect(x0 + 1, ry, tblW - 2, 41);
+        }
+        ctx.strokeStyle = '#F1F5F9';
+        ctx.beginPath();
+        ctx.moveTo(x0 + 2, ry);
+        ctx.lineTo(x0 + tblW - 2, ry);
+        ctx.stroke();
+
+        ctx.font = 'bold 12.5px system-ui, Tahoma, Arial, sans-serif';
+        ctx.fillStyle = '#E11D48';
+        ctx.fillText(d.dayName, x0 + tblW - colDay / 2, ry + 25);
+
+        ctx.font = '600 12px system-ui, Tahoma, Arial, sans-serif';
+        ctx.fillStyle = '#1E293B';
+        ctx.fillText((d.lunch || '—').slice(0, 22), x0 + tblW - colDay - colMeal / 2, ry + 25);
+        ctx.fillText((d.dinner || '—').slice(0, 22), x0 + colMeal / 2, ry + 25);
+      });
+
+      const dataUrl = canvas.toDataURL('image/png');
+      const fileName = `منيو_${(wk.title || 'الأسبوع').replace(/\s+/g, '_')}.png`;
+      openModal(`
+        <div class="modal-top">
+          <h3>📸 صورة منيو الأسبوع</h3>
+          <button type="button" class="icon-btn btn-neutral" onclick="closeModal()">✕</button>
+        </div>
+        <div style="border:1px solid #FECDD3; border-radius:14px; overflow:hidden; background:#FFF8F1; padding:4px;">
+          <img src="${dataUrl}" alt="منيو الأسبوع" style="width:100%; height:auto; display:block; border-radius:10px;" />
+        </div>
+        <div class="grid-2">
+          <a href="${dataUrl}" download="${fileName}" class="btn btn-emerald" style="text-decoration:none;">⬇️ تنزيل الصورة</a>
+          <button type="button" class="btn btn-coral" onclick="shareImg('${dataUrl}', '${fileName}')">📤 مشاركة</button>
+        </div>
+      `);
+    }
+
+    function renderMenuTab() {
+      if (ui.weekIdx >= state.weeks.length) ui.weekIdx = 0;
+      const wk = state.weeks[ui.weekIdx];
+
+      const weekPills = state.weeks.map((w, idx) => `
+        <button type="button" onclick="ui.weekIdx=${idx}; render();"
+          class="chip ${idx === ui.weekIdx ? 'active-coral' : ''}" style="padding:4px 10px; font-size:11px;">
+          ${esc(w.title || WEEK_NAMES[idx] || `أسبوع ${idx + 1}`)}
+        </button>
+      `).join('');
+
+      const addWeekBtn = state.weeks.length < 5 ? `
+        <button type="button" onclick="addFifthWeek()" class="chip active-emerald" style="padding:4px 9px; font-size:11px;">+ أسبوع</button>
+      ` : '';
+
+      const copyPrevBtn = ui.weekIdx > 0 ? `
+        <button type="button" class="btn btn-soft-amber btn-sm" style="padding:5px 8px; font-size:10.5px;" onclick="copyFromPrevWeek()">📋 نسخ السابق</button>
+      ` : '';
+
+      const rowsHtml = wk.days.map((d, dIdx) => `
+        <tr>
+          <td class="menu-day-cell">${d.dayName}</td>
+          <td>
+            <input type="text" class="menu-cell-inp" value="${escAttr(d.lunch)}"
+              oninput="updateDayMeal(${ui.weekIdx}, ${dIdx}, 'lunch', this.value)"
+              placeholder="الغداء..." />
+          </td>
+          <td>
+            <input type="text" class="menu-cell-inp" value="${escAttr(d.dinner)}"
+              oninput="updateDayMeal(${ui.weekIdx}, ${dIdx}, 'dinner', this.value)"
+              placeholder="العشاء..." />
+          </td>
+        </tr>
+      `).join('');
+
+      return `
+        <div class="h-scroll">
+          ${weekPills}
+          ${addWeekBtn}
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:5px; flex-wrap:wrap;">
+          <strong style="font-size:12.5px; color:var(--ink);">🍽️ ${esc(wk.title || 'منيو الأسبوع')}</strong>
+          <div style="display:flex; align-items:center; gap:5px;">
+            ${copyPrevBtn}
+            <button type="button" class="btn btn-soft-emerald btn-sm" style="padding:5px 8px; font-size:10.5px;" onclick="applySavedMenuToWeek()">📥 تعبئة</button>
+            <button type="button" class="btn btn-amber btn-sm" style="padding:5px 8px; font-size:10.5px;" onclick="generateMenuImage()">📸 صورة</button>
+          </div>
+        </div>
+
+        <div class="menu-table-wrap">
+          <table class="menu-tbl">
+            <thead>
+              <tr>
+                <th>اليوم</th>
+                <th>☀️ الغداء</th>
+                <th>🌙 العشاء</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function addFifthWeek() {
+      if (state.weeks.length >= 5) return;
+      const last = state.weeks[state.weeks.length - 1];
+      const nextSat = last && last.endDate ? addDays(last.endDate, 1) : '';
+      state.weeks.push(makeWeek(state.weeks.length, nextSat));
+      ui.weekIdx = state.weeks.length - 1;
+      sync();
+      render();
+      toast('✅ تمت إضافة أسبوع جديد');
+    }
+
+    function copyFromPrevWeek() {
+      if (ui.weekIdx <= 0) return;
+      const prev = state.weeks[ui.weekIdx - 1];
+      state.weeks[ui.weekIdx].days = prev.days.map(d => ({ ...d }));
+      sync();
+      render();
+      toast('📋 تم نسخ وجبات الأسبوع السابق');
+    }
+
+    function updateWeekMeta(wIdx, key, val) {
+      state.weeks[wIdx][key] = val;
+      sync();
+      if (key === 'title') render();
+    }
+
+    function updateWeekStartDate(wIdx, val) {
+      state.weeks[wIdx].startDate = val;
+      if (val) state.weeks[wIdx].endDate = addDays(val, 6);
+      sync();
+      render();
+    }
+
+    function updateDayMeal(wIdx, dIdx, meal, val) {
+      state.weeks[wIdx].days[dIdx][meal] = val;
+      sync();
+    }
+
+    // =========================================================================
+    // 8. PRODUCT & SUBCATEGORY MODALS
+    // =========================================================================
+    function onVegModalCatChange(val) {
+      const lbl = document.getElementById('vegPriceModalLbl');
+      if (lbl) {
+        lbl.textContent = val === 'herbs_veg'
+          ? 'سعر الربطة الواحدة (دج)'
+          : 'سعر الكيلو الواحد (دج)';
+      }
+    }
+
+    function openAddProdModal() {
+      const sh = SHOPS[ui.shop];
+      const isVeg = ui.shop === 'vegetables';
+      const isHerb = ui.shop === 'herbalist';
+      let subSel = '';
+      if (ui.shop === 'supermarket') {
+        const defSub = ui.superSubFilter !== 'all' ? ui.superSubFilter : state.subCategories[0].key;
+        subSel = `
+          <div class="field-group">
+            <label class="field-lbl">الصنف</label>
+            <select id="pSubCat" class="input-el">
+              ${state.subCategories.map(sc => `<option value="${sc.key}" ${sc.key === defSub ? 'selected' : ''}>${sc.icon} ${esc(sc.name)}</option>`).join('')}
+            </select>
+          </div>
+        `;
+      } else if (isHerb) {
+        const defH = ui.herbSubFilter !== 'all' ? ui.herbSubFilter : 'spices';
+        subSel = `
+          <div class="field-group">
+            <label class="field-lbl">الصنف</label>
+            <select id="pSubCat" class="input-el">
+              ${HERB_SUBCATS.map(hs => `<option value="${hs.key}" ${hs.key === defH ? 'selected' : ''}>${hs.icon} ${hs.name}</option>`).join('')}
+            </select>
+          </div>
+        `;
+      } else if (isVeg) {
+        const defV = ui.vegSubFilter !== 'all' ? ui.vegSubFilter : 'veg';
+        subSel = `
+          <div class="field-group">
+            <label class="field-lbl">الصنف</label>
+            <select id="pVegSubCat" class="input-el" onchange="onVegModalCatChange(this.value)">
+              <option value="veg" ${defV === 'veg' ? 'selected' : ''}>🥕 خضر (بالكيلو)</option>
+              <option value="fruits" ${defV === 'fruits' ? 'selected' : ''}>🍎 فواكه (بالكيلو)</option>
+              <option value="herbs_veg" ${defV === 'herbs_veg' ? 'selected' : ''}>🌿 ورقيات (بالربطة)</option>
+            </select>
+          </div>
+        `;
+      }
+
+      const initialPriceLbl = isVeg
+        ? (ui.vegSubFilter === 'herbs_veg' ? 'سعر الربطة الواحدة (دج)' : 'سعر الكيلو الواحد (دج)')
+        : isHerb ? 'سعر الكيلو (دج)' : 'السعر (دج)';
+
+      openModal(`
+        <form onsubmit="submitAddProd(event)" style="display:flex; flex-direction:column; gap:11px;">
+          <div class="modal-top">
+            <h3>${sh.icon} إضافة منتج (${sh.name})</h3>
+            <button type="button" class="icon-btn btn-neutral" onclick="closeModal()">✕</button>
+          </div>
+          ${subSel}
+          <div class="field-group">
+            <label class="field-lbl">اسم المنتج</label>
+            <input type="text" id="pName" class="input-el" required placeholder="مثال: طون، زيت، بطاطا، نعناع..." />
+          </div>
+          <div class="field-group">
+            <label id="vegPriceModalLbl" class="field-lbl">${initialPriceLbl}</label>
+            <input type="number" id="pPrice" class="input-el" min="0" step="any" required placeholder="0" />
+          </div>
+          <div class="grid-2">
+            <button type="submit" class="btn" style="background:${sh.grad}; color:#FFFFFF;">حفظ</button>
+            <button type="button" class="btn btn-neutral" onclick="closeModal()">إلغاء</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitAddProd(e) {
+      e.preventDefault();
+      const name = document.getElementById('pName').value.trim();
+      const rawP = document.getElementById('pPrice').value.trim();
+      const price = rawP === '' ? 0 : Math.max(0, parseFloat(rawP) || 0);
+      if (!name) return;
+
+      const prod = { id: uid('prd'), shop: ui.shop, name, price };
+      if (ui.shop === 'supermarket' || ui.shop === 'herbalist') {
+        prod.subCat = document.getElementById('pSubCat')?.value || (ui.shop === 'supermarket' ? state.subCategories[0].key : 'spices');
+      } else if (ui.shop === 'vegetables') {
+        const vSub = document.getElementById('pVegSubCat')?.value || 'veg';
+        prod.subCat = vSub;
+        prod.subCategory = vSub;
+        prod.unitType = vSub === 'herbs_veg' ? 'bunch' : 'weight';
+      }
+      state.catalog.unshift(prod);
+      sync();
+      closeModal();
+      render();
+      toast(`✅ تمت إضافة "${name}"`);
+    }
+
+    function openEditProdModal(prodId) {
+      const prod = state.catalog.find(p => p.id === prodId);
+      if (!prod) return;
+      const sh = SHOPS[prod.shop];
+      const isVeg = prod.shop === 'vegetables';
+      let subSel = '';
+      if (prod.shop === 'supermarket') {
+        subSel = `
+          <div class="field-group">
+            <label class="field-lbl">الصنف</label>
+            <select id="epSubCat" class="input-el">
+              ${state.subCategories.map(sc => `<option value="${sc.key}" ${sc.key === prod.subCat ? 'selected' : ''}>${sc.icon} ${esc(sc.name)}</option>`).join('')}
+            </select>
+          </div>
+        `;
+      } else if (prod.shop === 'herbalist') {
+        subSel = `
+          <div class="field-group">
+            <label class="field-lbl">الصنف</label>
+            <select id="epSubCat" class="input-el">
+              ${HERB_SUBCATS.map(hs => `<option value="${hs.key}" ${hs.key === prod.subCat ? 'selected' : ''}>${hs.icon} ${hs.name}</option>`).join('')}
+            </select>
+          </div>
+        `;
+      } else if (isVeg) {
+        const curV = normalizeVegSubCat(prod.subCat || prod.subCategory, prod.name);
+        subSel = `
+          <div class="field-group">
+            <label class="field-lbl">الصنف</label>
+            <select id="epVegSubCat" class="input-el" onchange="onVegModalCatChange(this.value)">
+              <option value="veg" ${curV === 'veg' ? 'selected' : ''}>🥕 خضر (بالكيلو)</option>
+              <option value="fruits" ${curV === 'fruits' ? 'selected' : ''}>🍎 فواكه (بالكيلو)</option>
+              <option value="herbs_veg" ${curV === 'herbs_veg' ? 'selected' : ''}>🌿 ورقيات (بالربطة)</option>
+            </select>
+          </div>
+        `;
+      }
+
+      const editPriceLbl = isVeg
+        ? ((normalizeVegSubCat(prod.subCat || prod.subCategory, prod.name) === 'herbs_veg' || prod.unitType === 'bunch') ? 'سعر الربطة الواحدة (دج)' : 'سعر الكيلو الواحد (دج)')
+        : 'السعر (دج)';
+
+      openModal(`
+        <form onsubmit="submitEditProd(event, '${prod.id}')" style="display:flex; flex-direction:column; gap:11px;">
+          <div class="modal-top">
+            <h3>✏️ تعديل المنتج (${sh.name})</h3>
+            <button type="button" class="icon-btn btn-neutral" onclick="closeModal()">✕</button>
+          </div>
+          ${subSel}
+          <div class="field-group">
+            <label class="field-lbl">اسم المنتج</label>
+            <input type="text" id="epName" class="input-el" required value="${escAttr(prod.name)}" />
+          </div>
+          <div class="field-group">
+            <label id="vegPriceModalLbl" class="field-lbl">${editPriceLbl}</label>
+            <input type="number" id="epPrice" class="input-el" min="0" step="any" required value="${prod.price || 0}" />
+          </div>
+          <div class="grid-2">
+            <button type="submit" class="btn" style="background:${sh.grad}; color:#FFFFFF;">حفظ التعديل</button>
+            <button type="button" class="btn btn-neutral" onclick="closeModal()">إلغاء</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitEditProd(e, prodId) {
+      e.preventDefault();
+      const prod = state.catalog.find(p => p.id === prodId);
+      if (!prod) return;
+      const name = document.getElementById('epName').value.trim();
+      const rawP = document.getElementById('epPrice').value.trim();
+      const price = rawP === '' ? 0 : Math.max(0, parseFloat(rawP) || 0);
+      if (!name) return;
+
+      prod.name = name;
+      prod.price = price;
+      if (prod.shop === 'supermarket' || prod.shop === 'herbalist') {
+        const scEl = document.getElementById('epSubCat');
+        if (scEl) prod.subCat = scEl.value;
+      } else if (prod.shop === 'vegetables') {
+        const vEl = document.getElementById('epVegSubCat');
+        if (vEl) {
+          prod.subCat = vEl.value;
+          prod.subCategory = vEl.value;
+          prod.unitType = vEl.value === 'herbs_veg' ? 'bunch' : 'weight';
+        }
+      }
+
+      const activeLi = findUncheckedInListByProd(prodId);
+      if (activeLi) {
+        activeLi.name = prod.name;
+        activeLi.unitPrice = prod.price;
+        if (prod.subCat) activeLi.subCat = prod.subCat;
+        if (prod.unitType) activeLi.unitType = prod.unitType;
+      }
+
+      sync();
+      closeModal();
+      render();
+      toast('✅ تم تعديل المنتج والسعر');
+    }
+
+    function deleteProd(prodId) {
+      state.catalog = state.catalog.filter(p => p.id !== prodId);
+      state.shoppingList = state.shoppingList.filter(it => it.prodId !== prodId);
+      sync();
+      render();
+      toast('🗑️ تم حذف المنتج');
+    }
+
+    function openAddSubCatModal() {
+      openModal(`
+        <form onsubmit="submitAddSubCat(event)" style="display:flex; flex-direction:column; gap:11px;">
+          <div class="modal-top">
+            <h3>+ صنف جديد في السوبيرات</h3>
+            <button type="button" class="icon-btn btn-neutral" onclick="closeModal()">✕</button>
+          </div>
+          <div class="field-group">
+            <label class="field-lbl">اسم الصنف</label>
+            <input type="text" id="newScName" class="input-el" required placeholder="مثال: عصائر ومشروبات..." />
+          </div>
+          <div class="field-group">
+            <label class="field-lbl">الأيقونة (إيموجي)</label>
+            <input type="text" id="newScIcon" class="input-el" value="🛒" maxlength="4" />
+          </div>
+          <div class="grid-2">
+            <button type="submit" class="btn btn-coral">إضافة الصنف</button>
+            <button type="button" class="btn btn-neutral" onclick="closeModal()">إلغاء</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitAddSubCat(e) {
+      e.preventDefault();
+      const name = document.getElementById('newScName').value.trim();
+      const icon = document.getElementById('newScIcon').value.trim() || '🛒';
+      if (!name) return;
+      const sc = { key: uid('sc'), name, icon, bg: '#F5F3FF', fg: '#6D28D9' };
+      state.subCategories.push(sc);
+      ui.superSubFilter = sc.key;
+      sync();
+      closeModal();
+      render();
+      toast(`✅ تمت إضافة صنف "${name}"`);
+    }
+
+    function openManageSubCatsModal() {
+      const rows = state.subCategories.map(sc => `
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; padding:7px 9px; border:1px solid #E2E8F0; border-radius:11px;">
+          <strong style="font-size:12.5px;">${sc.icon} ${esc(sc.name)}</strong>
+          <div style="display:flex; gap:4px;">
+            <button type="button" class="icon-btn btn-soft-amber" onclick="renameSubCat('${sc.key}')">✏️</button>
+            ${(state.subCategories.length > 1 && sc.key !== 'water_bread') ? `<button type="button" class="icon-btn btn-soft-coral" onclick="deleteSubCat('${sc.key}')">🗑️</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+
+      openModal(`
+        <div class="modal-top">
+          <h3>⚙️ إدارة أصناف السوبيرات</h3>
+          <button type="button" class="icon-btn btn-neutral" onclick="closeModal()">✕</button>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:7px; max-height:260px; overflow-y:auto;">${rows}</div>
+      `);
+    }
+
+    function renameSubCat(key) {
+      const sc = getSuperSubCat(key);
+      openModal(`
+        <form onsubmit="submitRenameSubCat(event, '${key}')" style="display:flex; flex-direction:column; gap:11px;">
+          <div class="modal-top">
+            <h3>✏️ تعديل اسم الصنف</h3>
+            <button type="button" class="icon-btn btn-neutral" onclick="openManageSubCatsModal()">✕</button>
+          </div>
+          <input type="text" id="rnScVal" class="input-el" required value="${escAttr(sc.name)}" />
+          <div class="grid-2">
+            <button type="submit" class="btn btn-coral">حفظ</button>
+            <button type="button" class="btn btn-neutral" onclick="openManageSubCatsModal()">رجوع</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitRenameSubCat(e, key) {
+      e.preventDefault();
+      const sc = state.subCategories.find(s => s.key === key);
+      const val = document.getElementById('rnScVal').value.trim();
+      if (!sc || !val) return;
+      sc.name = val;
+      sync();
+      openManageSubCatsModal();
+      render();
+      toast('✅ تم تعديل اسم الصنف');
+    }
+
+    function deleteSubCat(key) {
+      if (state.subCategories.length <= 1 || key === 'water_bread') return;
+      const fallback = state.subCategories.find(s => s.key !== key && s.key !== 'water_bread') || state.subCategories[0];
+      state.subCategories = state.subCategories.filter(s => s.key !== key);
+      state.catalog.forEach(p => { if (p.shop === 'supermarket' && p.subCat === key) p.subCat = fallback.key; });
+      state.shoppingList.forEach(it => { if (it.shop === 'supermarket' && it.subCat === key) it.subCat = fallback.key; });
+      if (ui.superSubFilter === key) ui.superSubFilter = 'all';
+      sync();
+      openManageSubCatsModal();
+      render();
+      toast('🗑️ تم حذف الصنف ونقل منتجاته');
+    }
+
+    // =========================================================================
+    // 9. HTML5 CANVAS RECEIPT IMAGE EXPORT (WATER & BREAD FIRST, UNCHECKED ONLY)
+    // =========================================================================
+    function roundRect(ctx, x, y, w, h, r, fill, stroke) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+      if (fill) ctx.fill();
+      if (stroke) ctx.stroke();
+    }
+
+    function generateReceiptImage() {
+      const s = calcSummary();
+      if (!s.hasPendingItems) {
+        toast('ℹ️ لا توجد مشتريات متبقية غير مؤشّر عليها لتصويرها');
+        return;
+      }
+
+      const canvas = document.getElementById('exportCanvas');
+      const ctx = canvas.getContext('2d');
+      const scale = 2;
+      const W = 420;
+      const otherSubs = state.subCategories.filter(sc => sc.key !== 'water_bread');
+      const fallbackSub = otherSubs[0] ? otherSubs[0].key : 'legumes';
+
+      const sections = [];
+      if (s.pendingWaterBread.length > 0) {
+        sections.push({
+          key: 'water_bread',
+          name: WATER_BREAD_CARD.name,
+          icon: WATER_BREAD_CARD.icon,
+          color: WATER_BREAD_CARD.color,
+          bg: WATER_BREAD_CARD.bg,
+          border: WATER_BREAD_CARD.border,
+          total: s.pendingWaterBreadTotal,
+          items: s.pendingWaterBread
+        });
+      }
+
+      Object.values(SHOPS).forEach(sh => {
+        const list = s.pendingGroups[sh.key];
+        const hasVegTot = sh.key === 'vegetables' && s.isVegManual;
+        if (list.length > 0 || hasVegTot) {
+          sections.push({
+            key: sh.key,
+            name: sh.name,
+            icon: sh.icon,
+            color: sh.color,
+            bg: sh.bg,
+            border: sh.border,
+            total: s.pendingShopTotals[sh.key],
+            items: list
+          });
+        }
+      });
+
+      let H = 135;
+      sections.forEach(sec => {
+        H += 42;
+        if (sec.key === 'supermarket') {
+          const usedSubs = otherSubs.filter(sc => sec.items.some(x => (x.subCat || fallbackSub) === sc.key));
+          H += usedSubs.length * 26;
+        } else if (sec.key === 'vegetables') {
+          const usedVegSubs = VEG_SUBCATS.filter(vs => sec.items.some(x => normalizeVegSubCat(x.subCat || x.subCategory, x.name) === vs.key));
+          H += usedVegSubs.length * 26;
+        } else if (sec.key === 'herbalist') {
+          const usedHerbSubs = HERB_SUBCATS.filter(hs => sec.items.some(x => (x.subCat || 'spices') === hs.key));
+          H += usedHerbSubs.length * 26;
+        }
+        if (sec.key === 'vegetables' && s.isVegManual) H += 34;
+        H += sec.items.length * 36 + 16;
+      });
+      H += 90;
+
+      canvas.width = W * scale;
+      canvas.height = H * scale;
+      ctx.scale(scale, scale);
+
+      ctx.fillStyle = '#FFF8F1';
+      ctx.fillRect(0, 0, W, H);
+
+      const grad = ctx.createLinearGradient(14, 14, W - 14, 100);
+      grad.addColorStop(0, '#E11D48');
+      grad.addColorStop(1, '#EA580C');
+      ctx.fillStyle = grad;
+      roundRect(ctx, 14, 14, W - 28, 86, 16, true, false);
+
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 20px system-ui, Tahoma, Arial, sans-serif';
+      ctx.fillText('قائمة المشتريات 🛒', W - 26, 48);
+
+      ctx.fillStyle = '#FFF1F2';
+      ctx.font = '600 12.5px system-ui, Tahoma, Arial, sans-serif';
+      const today = new Date().toLocaleDateString('ar-DZ', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+      ctx.fillText(`${state.monthName} • ${today}`, W - 26, 74);
+
+      let y = 114;
+
+      sections.forEach(sec => {
+        let items = sec.items;
+        let subCount = 0;
+        const hasVegTotal = sec.key === 'vegetables' && s.isVegManual;
+
+        if (sec.key === 'supermarket') {
+          const sorted = [];
+          otherSubs.forEach(sc => {
+            const grp = items.filter(x => (x.subCat || fallbackSub) === sc.key);
+            if (grp.length > 0) {
+              subCount++;
+              sorted.push(...grp);
+            }
+          });
+          items = sorted;
+        } else if (sec.key === 'vegetables') {
+          const sorted = [];
+          VEG_SUBCATS.forEach(vs => {
+            const grp = items.filter(x => normalizeVegSubCat(x.subCat || x.subCategory, x.name) === vs.key);
+            if (grp.length > 0) {
+              subCount++;
+              sorted.push(...grp);
+            }
+          });
+          items = sorted;
+        } else if (sec.key === 'herbalist') {
+          const sorted = [];
+          HERB_SUBCATS.forEach(hs => {
+            const grp = items.filter(x => (x.subCat || 'spices') === hs.key);
+            if (grp.length > 0) {
+              subCount++;
+              sorted.push(...grp);
+            }
+          });
+          items = sorted;
+        }
+
+        const boxH = 38 + (subCount * 26) + (hasVegTotal ? 34 : 0) + (items.length * 36) + 8;
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = sec.border;
+        ctx.lineWidth = 1.4;
+        roundRect(ctx, 14, y, W - 28, boxH, 15, true, true);
+
+        ctx.fillStyle = sec.bg;
+        roundRect(ctx, 15, y + 1, W - 30, 35, 14, true, false);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#1E293B';
+        ctx.font = 'bold 14.5px system-ui, Tahoma, Arial, sans-serif';
+        ctx.fillText(`${sec.icon} ${sec.name}`, W - 25, y + 23);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = sec.color;
+        ctx.font = 'bold 13.5px system-ui, Tahoma, Arial, sans-serif';
+        ctx.fillText(fmtDZD(sec.total), 25, y + 23);
+
+        let ry = y + 38;
+        let curSub = null;
+
+        if (hasVegTotal) {
+          ctx.fillStyle = '#ECFDF5';
+          ctx.fillRect(16, ry + 2, W - 32, 28);
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#065F46';
+          ctx.font = 'bold 12px system-ui, Tahoma, Arial, sans-serif';
+          ctx.fillText('💵 مجموع الخضار الإجمالي:', W - 25, ry + 20);
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#059669';
+          ctx.font = 'bold 12.5px system-ui, Tahoma, Arial, sans-serif';
+          ctx.fillText(fmtDZD(s.vegManualTotal), 25, ry + 20);
+          ry += 34;
+        }
+
+        items.forEach((it, idx) => {
+          if (sec.key === 'supermarket') {
+            const scKey = it.subCat || fallbackSub;
+            if (scKey !== curSub) {
+              curSub = scKey;
+              const scObj = getSuperSubCat(scKey);
+              ctx.fillStyle = scObj.bg;
+              ctx.fillRect(16, ry + 2, W - 32, 22);
+              ctx.textAlign = 'right';
+              ctx.fillStyle = scObj.fg;
+              ctx.font = 'bold 11.5px system-ui, Tahoma, Arial, sans-serif';
+              ctx.fillText(`${scObj.icon} ${scObj.name}`, W - 25, ry + 17);
+              ry += 26;
+            }
+          } else if (sec.key === 'vegetables') {
+            const vsKey = normalizeVegSubCat(it.subCat || it.subCategory, it.name);
+            if (vsKey !== curSub) {
+              curSub = vsKey;
+              const vsObj = VEG_SUBCATS.find(v => v.key === vsKey) || VEG_SUBCATS[0];
+              ctx.fillStyle = vsObj.bg;
+              ctx.fillRect(16, ry + 2, W - 32, 22);
+              ctx.textAlign = 'right';
+              ctx.fillStyle = vsObj.fg;
+              ctx.font = 'bold 11.5px system-ui, Tahoma, Arial, sans-serif';
+              ctx.fillText(`${vsObj.icon} ${vsObj.name}`, W - 25, ry + 17);
+              ry += 26;
+            }
+          } else if (sec.key === 'herbalist') {
+            const hsKey = it.subCat || 'spices';
+            if (hsKey !== curSub) {
+              curSub = hsKey;
+              const hsObj = HERB_SUBCATS.find(h => h.key === hsKey) || HERB_SUBCATS[1];
+              ctx.fillStyle = hsObj.bg;
+              ctx.fillRect(16, ry + 2, W - 32, 22);
+              ctx.textAlign = 'right';
+              ctx.fillStyle = hsObj.fg;
+              ctx.font = 'bold 11.5px system-ui, Tahoma, Arial, sans-serif';
+              ctx.fillText(`${hsObj.icon} ${hsObj.name}`, W - 25, ry + 17);
+              ry += 26;
+            }
+          }
+
+          if (idx > 0 || hasVegTotal) {
+            ctx.strokeStyle = '#F1F5F9';
+            ctx.beginPath();
+            ctx.moveTo(22, ry);
+            ctx.lineTo(W - 22, ry);
+            ctx.stroke();
+          }
+
+          let leftStr = fmtDZD(it.lineCost);
+          let rightStr = '';
+          if (sec.key === 'herbalist') {
+            const gStr = fmtGrams(it.approxGrams);
+            rightStr = `${it.name} — بقيمة ${fmtDZD(it.lineCost)} ${gStr ? `(${gStr})` : ''}`;
+          } else if (sec.key === 'vegetables') {
+            const vSub = normalizeVegSubCat(it.subCat || it.subCategory, it.name);
+            const isBunch = vSub === 'herbs_veg' || it.unitType === 'bunch';
+            const unitText = isBunch ? fmtBunchCount(it.qty) : `${it.qty} كغ`;
+            rightStr = `${it.name} (${unitText})`;
+            if (hasVegTotal) leftStr = unitText;
+          } else if (sec.key === 'butcher' && it.byWeight) {
+            rightStr = `${it.name} (${it.qty} كغ)`;
+          } else {
+            rightStr = `${it.name} (× ${it.qty})`;
+          }
+
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#1E293B';
+          ctx.font = '600 12.5px system-ui, Tahoma, Arial, sans-serif';
+          ctx.fillText(rightStr, W - 25, ry + 23);
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#475569';
+          ctx.font = 'bold 12px system-ui, Tahoma, Arial, sans-serif';
+          ctx.fillText(leftStr, 25, ry + 23);
+
+          ry += 36;
+        });
+
+        y += boxH + 12;
+      });
+
+      ctx.fillStyle = '#1E293B';
+      roundRect(ctx, 14, y, W - 28, 62, 16, true, false);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#F8FAFC';
+      ctx.font = 'bold 14px system-ui, Tahoma, Arial, sans-serif';
+      ctx.fillText('مجموع القائمة المتبقية:', W - 26, y + 36);
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#34D399';
+      ctx.font = 'bold 19px system-ui, Tahoma, Arial, sans-serif';
+      ctx.fillText(fmtDZD(s.pendingTotal), 26, y + 38);
+
+      const dataUrl = canvas.toDataURL('image/png');
+      const fileName = `قائمة_المشتريات_${state.monthName.replace(/\s+/g, '_')}.png`;
+
+      try {
+        const dl = document.createElement('a');
+        dl.href = dataUrl;
+        dl.download = fileName;
+        dl.click();
+      } catch (e) {}
+
+      openModal(`
+        <div class="modal-top">
+          <h3>📸 صورة قائمة المشتريات</h3>
+          <button type="button" class="icon-btn btn-neutral" onclick="closeModal()">✕</button>
+        </div>
+        <p style="font-size:11px; color:var(--muted);">
+          اضغطي مطولاً على الصورة لحفظها في الهاتف أو اضغطي على زر التنزيل / المشاركة أدناه:
+        </p>
+        <div style="border:1px solid #FECDD3; border-radius:14px; overflow:hidden; max-height:52vh; overflow-y:auto; background:#FFF8F1; padding:4px;">
+          <img src="${dataUrl}" alt="قائمة المشتريات" style="width:100%; height:auto; display:block; border-radius:10px;" />
+        </div>
+        <div class="grid-2">
+          <a href="${dataUrl}" download="${fileName}" class="btn btn-emerald" style="text-decoration:none;">⬇️ تنزيل الصورة</a>
+          <button type="button" class="btn btn-coral" onclick="shareImg('${dataUrl}', '${fileName}')">📤 مشاركة</button>
+        </div>
+      `);
+    }
+
+    async function shareImg(dataUrl, fileName) {
+      try {
+        const res = await fetch(dataUrl);
+        const blob = await res.blob();
+        const file = new File([blob], fileName, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: 'قائمة المشتريات' });
+        } else {
+          toast('💡 اضغطي مطولاً على الصورة لحفظها أو مشاركتها');
+        }
+      } catch (e) {
+        if (e.name !== 'AbortError') toast('💡 اضغطي على زر تنزيل الصورة');
+      }
+    }
+
+    // =========================================================================
+    // 10. BACKUP & NEW MONTH MODALS
+    // =========================================================================
+    function openBackupModal() {
+      const json = JSON.stringify(state);
+      openModal(`
+        <div class="modal-top">
+          <h3>💾 نسخ احتياطي واسترجاع البيانات</h3>
+          <button type="button" class="icon-btn btn-neutral" onclick="closeModal()">✕</button>
+        </div>
+        <div style="background:var(--emerald-soft); border:1px solid #A7F3D0; border-radius:13px; padding:10px; display:flex; flex-direction:column; gap:7px;">
+          <strong style="font-size:12px; color:#065F46;">حفظ نسخة من كل منتجاتكِ وأسعاركِ ومنيوهاتكِ وتقسيماتكِ:</strong>
+          <div class="grid-2">
+            <button type="button" class="btn btn-emerald btn-sm" onclick="downloadBackup()">⬇️ تنزيل ملف JSON</button>
+            <button type="button" class="btn btn-soft-emerald btn-sm" onclick="copyBackupText()">📋 نسخ النص</button>
+          </div>
+          <textarea id="bkOut" readonly rows="2" class="input-el" style="font-size:10px; background:#FFFFFF;">${esc(json)}</textarea>
+        </div>
+        <div style="background:var(--coral-soft); border:1px solid #FECDD3; border-radius:13px; padding:10px; display:flex; flex-direction:column; gap:7px;">
+          <strong style="font-size:12px; color:var(--coral-dark);">استرجاع نسخة سابقة:</strong>
+          <label class="btn btn-soft-coral btn-sm" style="cursor:pointer;">
+            📂 اختيار ملف JSON
+            <input type="file" accept=".json,application/json" onchange="importBackupFile(event)" style="display:none;" />
+          </label>
+          <textarea id="bkIn" rows="2" class="input-el" style="font-size:10.5px; background:#FFFFFF;" placeholder="أو الصقي نص النسخة الاحتياطية هنا..."></textarea>
+          <button type="button" class="btn btn-coral btn-sm" onclick="importBackupText()">📥 استعادة من النص</button>
+        </div>
+      `);
+    }
+
+    function downloadBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `نسخة_مصروفي_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast('⬇️ تم تنزيل ملف النسخة الاحتياطية');
+    }
+
+    function copyBackupText() {
+      const el = document.getElementById('bkOut');
+      if (!el) return;
+      el.select();
+      el.setSelectionRange(0, 999999);
+      try {
+        document.execCommand('copy');
+        toast('📋 تم نسخ البيانات');
+      } catch (e) {}
+    }
+
+    function applyRestored(parsed) {
+      if (parsed && Array.isArray(parsed.catalog)) {
+        state = migrateState(parsed);
+        sync();
+        closeModal();
+        render();
+        toast('🎉 تم استرجاع البيانات بنجاح');
+      } else {
+        toast('⚠️ بيانات غير صالحة');
+      }
+    }
+
+    function importBackupFile(e) {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try { applyRestored(JSON.parse(ev.target.result)); }
+        catch (err) { toast('⚠️ تعذر قراءة الملف'); }
+      };
+      r.readAsText(f);
+    }
+
+    function importBackupText() {
+      const raw = document.getElementById('bkIn')?.value.trim();
+      if (!raw) return;
+      try { applyRestored(JSON.parse(raw)); }
+      catch (err) { toast('⚠️ النص غير صالح'); }
+    }
+
+    function openNewMonthModal() {
+      openModal(`
+        <form onsubmit="submitNewMonth(event)" style="display:flex; flex-direction:column; gap:11px;">
+          <div class="modal-top">
+            <h3>🗓️ بدء شهر جديد</h3>
+            <button type="button" class="icon-btn btn-neutral" onclick="closeModal()">✕</button>
+          </div>
+          <p style="font-size:11.5px; color:var(--muted); line-height:1.5;">
+            سيتم تصفير قائمة المشتريات للشهر الجديد، مع الاحتفاظ بجميع منتجاتكِ وأسعاركِ المعدّلة وأصنافكِ وتقسيم الميزانية والشهرية كما هي.
+          </p>
+          <div class="field-group">
+            <label class="field-lbl">اسم الشهر الجديد</label>
+            <input type="text" id="nmName" class="input-el" required placeholder="مثال: جانفي 2027" />
+          </div>
+          <div class="grid-2">
+            <button type="submit" class="btn btn-coral">بدء الشهر الجديد ✨</button>
+            <button type="button" class="btn btn-neutral" onclick="closeModal()">إلغاء</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitNewMonth(e) {
+      e.preventDefault();
+      const nm = document.getElementById('nmName').value.trim();
+      if (!nm) return;
+      state.monthName = nm;
+      state.shoppingList = [];
+      state.vegManualTotal = 0;
+      ui.vegManualOpen = false;
+      sync();
+      closeModal();
+      render();
+      toast(`✨ تم فتح شهر "${nm}" بنجاح`);
+    }
+
+    // =========================================================================
+    // 11. MODAL HELPERS, FOCUS SCROLL & RENDER
+    // =========================================================================
+    function openModal(html) {
+      document.getElementById('modalBody').innerHTML = html;
+      document.getElementById('modalBg').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBg').classList.remove('open');
+    }
+
+    document.getElementById('modalBg').addEventListener('click', e => {
+      if (e.target.id === 'modalBg') closeModal();
+    });
+
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escAttr(str) {
+      return esc(str).replace(/'/g, '&#39;');
+    }
+
+    function render() {
+      updateHeaderBar();
+      const main = document.getElementById('mainContent');
+      if (ui.tab === 'store') main.innerHTML = renderStoreTab();
+      else if (ui.tab === 'summary') main.innerHTML = renderSummaryTab();
+      else if (ui.tab === 'division') main.innerHTML = renderDivisionTab();
+      else if (ui.tab === 'menu') main.innerHTML = renderMenuTab();
+    }
+
+    document.addEventListener('focusin', e => {
+      const el = e.target;
+      if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT')) {
+        setTimeout(() => {
+          try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+          catch (err) {}
+        }, 250);
+      }
+    });
+
+    let isSavingToServer = false;
+
+    async function refreshFromServer(showToast = false) {
+      if (!currentUser || isSavingToServer || syncTimer) return;
+      try {
+        const res = await fetch('/api/state', { credentials: 'same-origin' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.state && Array.isArray(data.state.catalog)) {
+          state = migrateState(data.state);
+          saveData(state);
+          setSyncBadge('☁️ محدّث', 'rgba(16, 185, 129, 0.32)');
+          render();
+          if (showToast) toast('🔄 تم جلب آخر التعديلات من السحابة');
+        }
+      } catch (e) {}
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && currentUser) {
+        refreshFromServer(false);
+      }
+    });
+
+    boot();
+  </script>
+</body>
+</html>
